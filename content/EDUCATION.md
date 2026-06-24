@@ -12,4 +12,4 @@ Master of Science (Technology), Human-Computer Interaction and Design
 
 ## Macquarie University
 
-Bachelor of Science (Linguistics); Exchange: Uni. Jyväskylä (Psych)
+Bachelor of Science (Linguistics); Exchange: Uni. Jyväskylä (Psychology)
