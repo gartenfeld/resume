@@ -2,6 +2,8 @@
 lib/
 
 # LaTeX build
+src/build/
+templates/build/
 *.aux
 *.fdb_latexmk
 *.fls

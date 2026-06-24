@@ -4,19 +4,26 @@ LaTeX-based resume, compiled to PDF.
 
 ## Edit and preview in Cursor
 
-1. Install the **LaTeX Workshop** extension (Cursor will suggest it via `.vscode/extensions.json`).
-2. Open `resume.tex`. The extension will build on save and you can open the PDF with **View LaTeX PDF** from the command palette (`Cmd+Shift+P` → “LaTeX Workshop: View LaTeX PDF”) or from the TeX icon in the sidebar. Use “View in tab” to see the PDF next to your editor.
+1. Install **LaTeX Workshop** (Cursor will suggest it via `.vscode/extensions.json`).
+2. Open `src/resume.tex`. Saving rebuilds the PDF; open it with **LaTeX Workshop: View LaTeX PDF** (`Cmd+Shift+P`) or the TeX sidebar icon.
+3. **SyncTeX:** Cmd+click between the PDF tab and source.
 
-## Build from the terminal
+Build output goes to `src/build/` (gitignored).
 
-Requires a LaTeX distribution (e.g. MacTeX on macOS: `brew install --cask mactex`).
+## Templates
 
-```bash
-make          # build resume.pdf
-make clean    # remove auxiliary files
-make view     # build and open PDF
-```
+`content/` holds resume text in markdown for easy editing. Copy updates into `templates/industry.tex` (or `src/resume.tex`).
+
+| File | Section |
+| --- | --- |
+| `CONTACT.md` | Header |
+| `SKILLS.md` | Keywords |
+| `SUMMARY.md` | Summary bullets |
+| `EXPERIENCE.md` | Work history |
+| `EDUCATION.md` | Degrees |
+
+`templates/industry.tex` is the generic industry layout. Preview via LaTeX Workshop; output goes to `templates/build/`.
 
 ## Output
 
-- `resume.pdf` is generated in this directory. Replace or update `David_Rosson_Resume.pdf` for hosting when ready.
+- `src/build/resume.pdf` is the local build. Replace or update `David_Rosson_Resume.pdf` for hosting when ready.

@@ -1,0 +1,80 @@
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{empty}
+
+\definecolor{sectiongray}{HTML}{666666}
+\definecolor{metagray}{HTML}{666666}
+
+\titleformat{\section}
+  {\bfseries\color{sectiongray}}
+  {}
+  {0em}
+  {}
+\titlespacing*{\section}{0pt}{0.8em}{0.25em}
+
+\newcommand{\experienceentry}[3]{%
+  \vspace{0.2em}%
+  \textbf{#1}~---~\textit{\color{metagray}#2}\par
+  \begingroup\leftskip=1.5em\relax
+  #3%
+  \endgroup
+}
+
+\newcommand{\educationentry}[2]{%
+  \vspace{0.1em}%
+  \textbf{#1}~---~#2\par
+}
+
+\begin{document}
+
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+  \href{https://linkedin.com/in/username}{linkedin.com/in/username} &
+  +1\,000\,000\,0000 \\
+  \href{mailto:email@example.com}{email@example.com} & \\
+\end{tabular*}
+
+\vspace{0.5em}
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r@{}}
+  & {\LARGE\textbf{Your Name}} &
+  \href{https://example.com/writing}{example.com/writing} \\
+\end{tabular*}
+
+\vspace{0.5em}
+
+\section{Keywords}
+
+Skill one, Skill two, Skill three, Skill four, Skill five.
+
+\section{Summary}
+
+\begin{itemize}[leftmargin=1.5em, label=+, nosep]
+  \item Summary point one.
+  \item Summary point two.
+\end{itemize}
+
+\section{Experience}
+
+\experienceentry{Company Name}{Job Title (20XX - 20XX)}{%
+  Responsibility or achievement.\par
+  Responsibility or achievement.
+}
+
+\section{Education}
+
+\educationentry{University Name}{Degree, Department or major}
+
+\end{document}

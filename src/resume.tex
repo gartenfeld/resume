@@ -1,0 +1,172 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Arial}[
+  BoldFont = Arial Bold,
+  ItalicFont = Arial Italic,
+  BoldItalicFont = Arial Bold Italic,
+]
+
+\usepackage[
+  a4paper,
+  top=1.75cm,
+  bottom=1.5cm,
+  left=2cm,
+  right=2cm,
+]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\lineskip}{0pt}
+\pagestyle{empty}
+
+\definecolor{sectiongray}{HTML}{888888}
+\definecolor{metagray}{HTML}{888888}
+\definecolor{jobtitlegray}{HTML}{666666}
+\definecolor{contactgray}{HTML}{666666}
+
+\newcommand{\bodytext}{\fontsize{10}{13}\selectfont}
+\newcommand{\keywordtext}{\fontsize{10}{13}\selectfont}
+\newcommand{\experiencetext}{\fontsize{10}{14}\selectfont}
+\newcommand{\sectiontrack}{\addfontfeature{LetterSpace=2.5}}
+\newcommand{\entryindent}{0.875em}
+\newcommand{\entrybodyindent}{1.75em}
+
+\newlength{\sectionpreskip}
+\newlength{\sectionpostskip}
+\setlength{\sectionpreskip}{1.75em}
+\setlength{\sectionpostskip}{0.55em}
+
+\titleformat{\section}
+  {\fontsize{12}{14}\selectfont\bfseries\color{sectiongray}\sectiontrack}
+  {}
+  {0em}
+  {}
+\titlespacing*{\section}{0pt}{\sectionpreskip}{\sectionpostskip}
+
+\hypersetup{
+  pdfauthor={David Rosson},
+  pdftitle={David Rosson -- Resume}
+}
+
+\newcommand{\contactline}[2]{%
+  {\fontsize{9}{11.5}\selectfont\color{contactgray}\href{#1}{#2}}%
+}
+
+\newif\iffirstexperience
+
+\newcommand{\experienceentry}[3]{%
+  \iffirstexperience
+    \global\firstexperiencefalse
+  \else
+    \par\vspace{1.15em}%
+  \fi
+  \begingroup\leftskip=\entryindent\relax
+  \noindent\textbf{#1}~---~\textit{\color{jobtitlegray}#2}\par
+  \endgroup
+  \vspace{0.35em}%
+  \begingroup
+  \experiencetext
+  \noindent\hspace{\entrybodyindent}%
+  \parbox[t]{\dimexpr\textwidth-\entrybodyindent\relax}{%
+    #3%
+  }%
+  \endgroup
+}
+
+\newcommand{\educationentry}[2]{%
+  \par\vspace{0.55em}%
+  \begingroup\leftskip=\entryindent\relax
+  \noindent\textbf{#1}~---~{\color{metagray}#2}\par
+  \endgroup
+}
+
+\begin{document}
+\bodytext
+
+\noindent
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r@{}}
+  \begin{tabular}[c]{@{}l@{}}
+    \contactline{https://linkedin.com/in/gartenfeld}{linkedin.com/in/gartenfeld} \\[0.25em]
+    \contactline{https://suomesta.substack.com}{suomesta.substack.com}
+  \end{tabular}
+  &
+  {\fontsize{15}{18}\selectfont\bfseries David Rosson}
+  &
+  \begin{tabular}[c]{@{}r@{}}
+    {\fontsize{9}{11.5}\selectfont\color{contactgray}+49\,163\,683\,1885} \\[0.25em]
+    \contactline{mailto:david@rosson.au}{david@rosson.au}
+  \end{tabular}
+\end{tabular*}
+
+\vspace{1.7em}
+
+\section{Keywords}
+
+\begingroup\keywordtext
+\noindent
+JavaScript, TypeScript, Python, Natural Language Processing, LLMs, Agentic Engineering, React, Next.js, HTML\,5, CSS\,3, Styled Components, Tailwind CSS, Headless UI, D3, Recharts, Node.js, Express, REST, GraphQL, API Integration, Microservices, Distributed Systems, Data Engineering, PostgreSQL, NoSQL, Docker, Kubernetes, Cloud Computing, CI/CD, Build Automation, Git, Bash scripting, High-Performance Computing, Jest, End-to-End Testing, Web scraping, Agile, Scrum, Kanban.
+\endgroup
+
+\section{Summary}
+
+\begin{itemize}[
+  leftmargin=1.75em,
+  label=+,
+  labelsep=0.35em,
+  nosep,
+  topsep=0pt,
+  parsep=0pt,
+  itemsep=0.55em
+]
+  \item Doctoral researcher building full-stack, cloud-native software for large-scale, data-intensive projects.
+  \item Experienced across the engineering of large-scale enterprise products, from UI to infrastructure.
+  \item Familiar with architecture considerations for scalability, security, and robustness in complex systems.
+  \item Emphasis on tooling, automation, workflow, quality through tests, maintainability, and iteration cycles.
+  \item Strong proponent of rapid prototyping and evidence-driven design focused on real-world user experience.
+\end{itemize}
+
+\section{Experience}
+\firstexperiencetrue
+
+\experienceentry{University of Helsinki}{Doctoral Researcher (2023 -)}{%
+  Developed containerised full-stack applications deployed on cloud Kubernetes infrastructure\\[0.2em]
+  Implemented software for large-scale, data-intensive projects in digital humanities
+}
+
+\experienceentry{Vivy GmbH}{Senior Frontend Engineer - Platform Engineering (2022 - 2023)}{%
+  Resolved technical blockers for teams; improved dev infrastructure and knowledge sharing\\[0.2em]
+  Oversaw end-to-end migration of product features and managed engineering requirements
+}
+
+\experienceentry{ResearchGate GmbH}{Senior Software Engineer - Design Systems Engineering (2021)}{%
+  Collaborated with Design leadership and the Frontend Core team to modernise the design system\\[0.2em]
+  Empowered product designers and engineers to experiment and develop at scale
+}
+
+\experienceentry{Ultimate.ai GmbH}{Frontend Engineer - Automation UI and Business Insight (2019 - 2021)}{%
+  Delivered major features with significant business impact as sole FE engineer on each project\\[0.2em]
+  Coordinated with product owners, designers and tech teams to deliver novel product features\\[0.2em]
+  Experimented with visualisation and product features to rapidly respond to customer business cases\\[0.2em]
+  Promoted a culture of maintainable, reusable code and modernised scalable development practices
+}
+
+\experienceentry{Cloudera, Inc.}{Software Engineer - UI and Data Visualisation (2015-2017)}{%
+  Improved build automation and dependency management in the legacy codebase\\[0.2em]
+  Implemented modular UI components with data bindings that are reusable across products\\[0.2em]
+  Evangelised frontend technologies and practices to encourage code sharing across teams\\[0.2em]
+  Improved usability of specialised admin tools in the distributed computing ecosystem
+}
+
+\section{Education}
+
+\educationentry{University of Helsinki}{Doctor of Philosophy (in progress), Computer Science}
+\educationentry{Technische Universität Berlin}{Master of Science, ICT Innovation, Fakultät IV Informatik}
+\educationentry{Aalto University}{Master of Science (Technology), Human-Computer Interaction and Design}
+\educationentry{Macquarie University}{Bachelor of Science (Linguistics); Exchange: Uni.\ Jyväskylä (Psych)}
+
+\end{document}

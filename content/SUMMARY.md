@@ -1,0 +1,5 @@
+- Doctoral researcher building full-stack, cloud-native software for large-scale, data-intensive projects.
+- Experienced across the engineering of large-scale enterprise products, from UI to infrastructure.
+- Familiar with architecture considerations for scalability, security, and robustness in complex systems.
+- Emphasis on tooling, automation, workflow, quality through tests, maintainability, and iteration cycles.
+- Strong proponent of rapid prototyping and evidence-driven design focused on real-world user experience.

@@ -1,0 +1,39 @@
+- JavaScript
+- TypeScript
+- Python
+- Natural Language Processing
+- LLMs
+- Agentic Engineering
+- React
+- Next.js
+- HTML 5
+- CSS 3
+- Styled Components
+- Tailwind CSS
+- Headless UI
+- D3
+- Recharts
+- Node.js
+- Express
+- REST
+- GraphQL
+- API Integration
+- Microservices
+- Distributed Systems
+- Data Engineering
+- PostgreSQL
+- NoSQL
+- Docker
+- Kubernetes
+- Cloud Computing
+- CI/CD
+- Build Automation
+- Git
+- Bash scripting
+- High-Performance Computing
+- Jest
+- End-to-End Testing
+- Web scraping
+- Agile
+- Scrum
+- Kanban
