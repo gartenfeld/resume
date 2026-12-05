@@ -10,3 +10,6 @@ templates/build/
 *.log
 *.out
 *.synctex.gz
+
+# Job-application working files (PDFs, letters, browser profiles, screenshots, results)
+/build/

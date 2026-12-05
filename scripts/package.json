@@ -1,0 +1,7 @@
+{
+  "name": "resume-job-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Job-application helpers: ATS board scanning, form inspection, supervised form filling",
+  "dependencies": { "playwright-core": "^1.65.2" }
+}

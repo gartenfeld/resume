@@ -52,7 +52,12 @@ return 'timeout waiting for human verification';
 - Poll for the outcome rather than for the challenge itself, so it doesn't matter which
   verification type appears.
 - Leave the tab open on timeout or validation failure so the human can finish by hand. Record the
-  status in `results.json`.
+  status in `build/results.json`, and log successes in `logs/applied/applications.md` (`scripts/apply.mjs` does both).
+- **Email-confirmation links** (some Teamtailor companies) are a separate human step: the page
+  says to confirm by email, and the application isn't counted until the user clicks the link. The
+  script returns `submitted-pending-email`. Tell the user right away and list these in the final report.
+- If the human finishes a left-open form by hand, ask which ones before re-running anything.
+  A re-run would send a duplicate.
 - Keep one tab active at a time. Several simultaneous challenges confuse the human and look
   bot-like.
 - Process jobs one at a time at a normal pace. Don't fire dozens of submissions in parallel.

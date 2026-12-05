@@ -9,6 +9,16 @@ Related: [recaptcha-and-human-verification.md](recaptcha-and-human-verification.
 Repo context: resume LaTeX source is `src/resume.tex`; Markdown content is in `content/`
 (contact details in `content/CONTACT.md`; GitHub handle `gartenfeld` comes from the git remote).
 
+### Repo layout for job-application work
+
+| Path | What | Git |
+|---|---|---|
+| `agents/` | Agent docs: this playbook and the reCAPTCHA/human-verification strategy. Keep them updated as you learn. | tracked |
+| `scripts/` | Reusable tools: `apply.mjs`, `inspect-forms.mjs`, `scan-ats-boards.sh`, `tailor-resume.sh` (see `scripts/README.md`). Run these; don't fork throwaway copies elsewhere. | tracked (`scripts/node_modules/` ignored) |
+| `logs/applied/applications.md` | Short log of every **successful** application: date, local time, company, role, platform, quirks. `apply.mjs` adds a row automatically after each confirmed submission; add rows by hand for anything submitted another way. | tracked |
+| `logs/particulars.md` | Standing answers the user gave for form questions the resume doesn't cover (location, work rights, salary, start date, Finnish level, what to skip). **Read it before asking the user anything; add new answers to it.** | tracked |
+| `build/` | All working files: tailored PDFs, letters (`build/letters/`), Chrome profiles, screenshots (`build/shots/`), `build/results.json`, run logs, batch files (`build/batch2.json`). Default for `JOBAPP_DIR`. | ignored (`/build/` in `.gitignore`; `src/build/` and `templates/build/` are separate LaTeX outputs) |
+
 ## 1. Ground rules
 
 - **Applications are outward-facing and irreversible.** You can't withdraw a submitted
@@ -23,8 +33,15 @@ Repo context: resume LaTeX source is `src/resume.tex`; Markdown content is in `c
 - **Don't invent claims.** The tailored resume may reorder or reword existing content, but must not
   add skills or experience. Cover letters must not claim things the user didn't confirm
   (e.g. "I'm based in X", "I reviewed this").
-- **Don't write artefacts into the repo** except docs like this one. Use `/tmp/jobapp/…` for
-  generated PDFs, letters, scripts, screenshots, results.
+- **Where things go:** generated or temporary files go in the git-ignored `build/`. Reusable code
+  goes in `scripts/`, learnings in `agents/`, and a line per successful application in
+  `logs/applied/`. Nothing goes in `/tmp`, and nothing personal goes in tracked files beyond
+  what the resume already contains.
+- **Disclosure:** from the second batch on (user request), every cover letter or free-text field
+  ends with a fine-print note that the application was prepared and submitted automatically by
+  the user's own custom agent pipeline (Claude Code + Keenable + Playwright), under their
+  supervision. `apply.mjs` keeps this text in the `FINE` constant; generic batch letters must
+  include it.
 - Drafts are cheap and submissions aren't, so **dry-run every form first** (fill without submitting,
   take a screenshot, read it), then submit.
 - Mid-run instructions from the user (such as "one job per company") must take effect
@@ -77,7 +94,7 @@ Use curl as-is, or read the form in the real browser.
 
 ## 3. Resume tailoring
 
-- Never edit the repo copy for a single application. Copy `src/resume.tex` to `/tmp/jobapp/<company>/`, edit it there, and build with
+- Never edit the repo copy for a single application. Copy `src/resume.tex` to `build/<company>/`, edit it there, and build with
   `latexmk -xelatex -outdir=build resume.tex` (it uses fontspec/Arial, so it must be XeLaTeX).
 - **Check the page count with `pdfinfo`.** The original is exactly one page; adding one summary
   bullet spilled onto page 2. Merge a new point into an existing bullet instead of adding a line.
@@ -86,8 +103,8 @@ Use curl as-is, or read the form in the real browser.
 
 ## 4. Form automation (Playwright + the user's Chrome)
 
-Setup: `npm i playwright-core` in `/tmp/jobapp/bot`, then
-`chromium.launchPersistentContext('/tmp/jobapp/chrome-profile', { channel: 'chrome', headless: false })`.
+Setup: `cd scripts && npm install` (see `scripts/README.md`), then
+`chromium.launchPersistentContext('build/chrome-profile', { channel: 'chrome', headless: false })`.
 This uses the installed Google Chrome, so there's no browser download.
 
 Workflow:
@@ -99,7 +116,7 @@ Workflow:
 3. **Dry run** with `--dry --headless`: fill, take a full-page screenshot, list issues. Read the
    screenshots.
 4. **Live run** in the background with a visible window. Record each result in
-   `/tmp/jobapp/results.json`, skip anything already `submitted`, and confirm success from the
+   `build/results.json`, skip anything already `submitted`, and confirm success from the
    post-submit screenshot.
 
 ### Platform specifics
@@ -129,6 +146,26 @@ Workflow:
 - Company-specific required fields: Keenable requires a GitHub URL; Swarmia requires LinkedIn plus
   "Why do you want to work at Swarmia?"; Sievo requires an "agentic workflow you've implemented"
   essay, a start date and a salary; Air Apps requires a start date.
+- **Use the form schema, not just labels.** `POST https://jobs.ashbyhq.com/api/non-user-graphql?op=ApiJobPosting`
+  (operation `ApiJobPosting`, fields `applicationForm.sections.fieldEntries { isRequired field }`) returns
+  every field's `path`, `type` (String, LongText, Number, Date, Phone, Url, Location, Boolean,
+  ValueSelect, MultiValueSelect, File), title, required flag and options. Each DOM field container has
+  `data-field-path="<path>"`, so fields can be targeted exactly. `apply.mjs` runs `ashbySchemaPass`
+  after the label-based fill: it answers still-empty required fields by type from `ASHBY_DEFAULTS`
+  (the values in `logs/particulars.md`) plus per-job `extra.answers`, and reports `UNANSWERED:` or
+  `UNFILLED REQUIRED:` otherwise. Fetch it **inside the page** (`page.evaluate(fetch)`): Python urllib got 403.
+  Don't request `descriptionPlain` on `FormFieldEntry`; that field doesn't exist and the whole query fails.
+- **Location typeahead** (`ashby-application-form-input-autocomplete`, "Start typing..."): `fill()`
+  shows no suggestions. Type with `pressSequentially` (real key events), then click the
+  `[role=option]` containing "Finland". Some forms list **countries only**, so retry with "Finland" (the
+  user had to do this by hand for 5 forms in batch 2). The field only counts as filled when the
+  value is a chosen suggestion ("Helsinki, Uusimaa, Finland"). Typed text alone is rejected on submit.
+- Single-selects with many options render as radios; a few render as a combobox. MultiValueSelect
+  renders as checkboxes. Click the `label` whose text is the chosen option.
+- Required consent questions vary: interview-recording / "AI Notetaker" consent (WandAI, Dash0),
+  Mapbox's privacy-policy checkbox (a MultiValueSelect with one option).
+- Polar's form had no `button` named Submit or `input[type=submit]` the script could find. Inspect
+  the submit control when a form errors at the submit step.
 - Some Ashby forms ask for a desired salary (required number), a SUPO security-check country
   history (ICEYE), or a long free-text question (Sievo: describe an agentic workflow). These need
   user input or a carefully truthful answer.
@@ -139,8 +176,29 @@ Workflow:
 - Dismiss the cookie banner first. Labels are "First name", "Last name", "Email", "Phone",
   "Upload resume"/"Upload CV", plus a "Cover letter" textarea and a required privacy checkbox
   (sometimes in Finnish: "tietosuojakäytännön").
+- **Email confirmation**: some Teamtailor companies (NestAI, Codento, IQM, QuTwo) show a "confirm
+  your email" page after submit. The application only counts once the user clicks the emailed link.
+  `submitAndWait` returns `submitted-pending-email`, logs it, and the final report must list these
+  so the user can click the links.
 - The `/applications/new` path works for most; some custom domains render the form differently.
   Inspect before configuring.
+
+**Lever (jobs.lever.co/<co>/<id>/apply)**
+- Fixed `name=` attributes: `name`, `email`, `phone`, `location`, `org`, `urls[LinkedIn]`,
+  `urls[GitHub]`, `resume` (file), `comments`. Custom questions are "cards"
+  (`cards[<uuid>][field0]`): match them by the question text of their `.application-question`/`li`.
+- Upload the resume **first**: Lever parses it and pre-fills fields, then overwrite them.
+- "Additional information" is the place for the cover letter text. The cover-letter file input sits in
+  its own section.
+- The location input is an autocomplete (`.dropdown-location`). It's optional on most forms.
+- Load with `domcontentloaded`. `networkidle` timed out on Netlight's board.
+- Netlight required an expected graduation year, which the resume doesn't state. It was swapped for Oura rather
+  than guessing.
+
+**Greenhouse comboboxes load slowly**: geocoded Location (City) options can take more than 1.5 s. `ghTypeSelect`
+polls for up to 6 s. React-select clears its `<input>` after a pick, and the value lives in
+`.select__single-value` inside `.select__control`. The empty-required guard checks there.
+Don't use a `[class*=container]` ancestor: `select__input-container` matches first.
 
 **SAP SuccessFactors (careers.nordea.com, op-careers.fi)**
 - Requires a candidate account (email, password, email verification). That's the user's decision
@@ -157,7 +215,7 @@ Workflow:
 - A background `node apply.mjs a b c …` processes its queue in order. Stopping it cleanly mid-run:
   - Kill only after the current submission has resolved. Killing while the human is typing a code
     loses that application.
-  - Better: have the script check a **control file** (e.g. `/tmp/jobapp/STOP` or a skip list)
+  - Better: have the script check a **control file** (e.g. `build/STOP` or a skip list)
     before each job, so queue changes apply without killing the browser.
   - In this session the stop came too late: three applications to the same company went out
     before "one per company" was applied. **Default to one per company and queue jobs one company
@@ -177,6 +235,58 @@ the user's follow-up.
   "AI-native workflow" paragraph. The user asked to cite this agent-driven application process as
   the example.
 - Some forms take a file (Greenhouse cover letter, Ashby "additional files"), others a textarea.
-  Generate `.txt` files in `/tmp/jobapp/letters/` and use them for both.
+  Generate `.txt` files in `build/letters/` and use them for both.
 - Answer free-text screening questions truthfully and specifically. If the honest answer is
   unknown, ask the user rather than inventing one.
+
+## 9. Robust field matching (lessons from broken dry runs)
+
+- **Label to input must be positional.** Many Ashby and Teamtailor labels aren't linked to their
+  inputs (`getByLabel` finds nothing). A fallback that climbs to the parent container and takes
+  "the first input inside" picked the wrong fields: Sievo's *Full name* got the "where did you hear"
+  text, its *Resume* slot got the cover letter, and ICEYE's *Name* got "Helsinki, Finland". Fix: find
+  the smallest element whose text matches the label, then take the first matching input that
+  **follows it in document order** (`compareDocumentPosition`) within up to 5 ancestor levels.
+  Use the same rule for radio, checkbox and button groups (`pickInGroup`), then **check that the
+  choice registered** (`checked` / `aria-pressed="true"`).
+- Ashby comboboxes (`placeholder="Start typing..."`, e.g. Location, "Where did you hear…") only
+  list options after typing a matching prefix. Options render as `[class*=option]` (not always
+  `role=option`). "Web" gave no results on Sievo; "Ot" → "Other" worked.
+- Ashby "desired salary" may be **per month** (ICEYE says so in its help text). Read field
+  descriptions before entering numbers.
+- Read security-check questions literally. ICEYE asks for **citizenship** and **permanent
+  residency** (two separate required fields), not countries lived in. Ask the user in those exact
+  terms.
+- Teamtailor checkbox groups (e.g. "Locations: Helsinki / Tampere") are required groups. Tick
+  them via the group label. `getByLabel(/^Helsinki$/)` silently failed.
+- Teamtailor showed `&` from a cover letter as `&amp;`. Avoid `&` in letter text.
+- Guard before submitting: list every visible `required` / `aria-required` input that's still
+  empty, and refuse to submit if there are any. This catches what per-field configs miss.
+- Always **read the dry-run screenshots**. "filled ok" in the log hid two misfilled forms.
+
+## 10. Browser and process hygiene
+
+- `JOBAPP_RESULTS=build/results-dry.json` points a dry run at its own results file, so it can run
+  next to a live run without overwriting `results.json`.
+
+- A persistent Chrome profile can only be used by one instance at a time
+  (`ProcessSingleton … profile in use`). Use a separate profile for dry runs, and close the live
+  browser when a run finishes with nothing pending. Otherwise the next run fails to launch.
+- To kill only the automation browser: `pkill -f "user-data-dir=.*/build/chrome-profile( |$)"`.
+  Never kill the user's own Chrome.
+- When a run is killed, its final `results.json` write can overwrite manual corrections. Re-apply
+  them after the process exits.
+
+## 11. Batch-2 lessons (2026-12-05)
+
+- **Dry-run "ok" is not enough.** The DOM `required` guard missed most Ashby required fields
+  (Ashby doesn't set `required`/`aria-required` on radios, typeaheads and button groups), so 9 of 17
+  "ok" dry runs failed validation on submit. The schema pass (§4, Ashby) now verifies required fields
+  against the API instead.
+- When a live submit fails validation, the tab stays open. The user may finish it by hand.
+  **Ask which ones they submitted before re-running**, to avoid duplicates. Log those as
+  "completed by user".
+- Letter path bug: batch ids already carry the `b2-` prefix, so letters are `letters/<id>.txt`.
+  Prefixing again silently dropped every letter. Assert that the letter file exists for each job.
+- New standing answers (recording consent, relocation, English C2, 10+ years, notice up to 4 weeks,
+  automation tools) are in `logs/particulars.md`.
