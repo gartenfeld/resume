@@ -290,3 +290,40 @@ the user's follow-up.
   Prefixing again silently dropped every letter. Assert that the letter file exists for each job.
 - New standing answers (recording consent, relocation, English C2, 10+ years, notice up to 4 weeks,
   automation tools) are in `logs/particulars.md`.
+
+## 12. Batch-3 lessons (2026-12-05)
+
+- **Delegate discovery** to one background agent with an explicit exclusion list (every company already
+  applied to or skipped), the allowed platforms, and an output file (`build/batch3-candidates.json`
+  with `required_questions` per role). Took about 15 min and 90 tool calls, and kept the board dumps out of the main context.
+  Then pick 20, writing down why each one was dropped.
+- The loader reads every `build/batch<N>.json`. Platform `greenhouse` is now generic too
+  (letter = `letters/<id>.txt`, `extra.answers` feed `ghSchemaPass`).
+- **Greenhouse embed forms**: companies that redirect job pages to their own site still serve
+  `job-boards[.eu].greenhouse.io/embed/job_app?for=<board>&token=<id>`. The schema API is
+  `boards-api.greenhouse.io/v1/boards/<board>/jobs/<id>?questions=true`. **`boards-api.eu.greenhouse.io`
+  doesn't resolve**, but the plain host serves EU boards. Embed forms often have no cover-letter field.
+- **Agents abbreviate option texts.** Always take exact option labels from the API before writing answer
+  regexes (Mozilla's "Built, deployed…" was really "I have repeatedly built, deployed, …").
+- Teamtailor "Yes/No" questions come in three shapes: radios, `<select>`, or a **plain text input**
+  (Capalo's "working permit"). `fillTeamtailor` tries a `<select>` after the label, then `pickInGroup`.
+  For text inputs, put the answer in `extra.text`.
+- Write question regexes from the literal question text. "experience developing software in Go"
+  never matched "How much hands-on experience **do you have** developing software in Go?".
+- zsh doesn't word-split `$ids`, so the whole list arrives as one unknown job id. Pipe ids through `xargs` instead.
+
+## 13. Batch-4 lessons (AI Engineer / FDE roles, 2026-12-05)
+
+- Helsinki AI-engineer roles on Ashby, Greenhouse and Teamtailor are nearly exhausted. An exhaustive sweep found
+  11 outside the excluded companies. Stronger roles sit on Gem, Workday and SuccessFactors (Renessai, AMD/Silo,
+  Salesforce FDE, Stora Enso) and need a different, account-based flow.
+- **Teamtailor Locations group** (`candidate[location_ids][]`, radios or checkboxes) is required but
+  not flagged as required in the DOM, so the dry-run guard missed it on 5 forms. `fillTeamtailor` now
+  always picks Helsinki, then Espoo/Finland/Remote, then the job's `extra.locationFallback` (the user's rule:
+  pick the closest city, e.g. Stockholm), and blocks submit if nothing matches.
+- **False "validation" on Teamtailor**: static "Required" hint spans match the error selector for a
+  moment after Submit. Three forms (Aurora Live, Truvio, N.Rich) were reported as failed but had
+  gone through. `submitAndWait` now needs errors to persist over 4 polls, and treats
+  "already applied" as its own outcome. Re-running Teamtailor is safe: it refuses duplicates.
+- Questions that say "write this yourself" (N.Rich "Your AI setup"): the user wants them answered
+  automatically from known facts, not left for them. `extra.manual` still exists for true human-only steps.

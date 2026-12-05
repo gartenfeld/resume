@@ -89,13 +89,15 @@ const JOBS = {
 
 // ---------- generic jobs (batch 2): standard fields only; unknown required fields are reported, not guessed ----------
 const FINE = '\n\n—\nFine print: this application was prepared and submitted automatically by a custom agent pipeline I built (Claude Code + Keenable web search + Playwright), under my supervision, using only facts from my real background.';
-if (fs.existsSync(`${BASE}/batch2.json`)) {
-  for (const j of JSON.parse(fs.readFileSync(`${BASE}/batch2.json`))) {
+const batchFiles = fs.readdirSync(BASE).filter(f => /^batch\d+\.json$/.test(f)).map(f => `${BASE}/${f}`);
+for (const bf of batchFiles) {
+  for (const j of JSON.parse(fs.readFileSync(bf))) {
     const letterFile = `${BASE}/letters/${j.id}.txt`;
     let letter = fs.existsSync(letterFile) ? fs.readFileSync(letterFile, 'utf8') : '';
     if (letter && !letter.includes('Fine print:')) { letter += FINE; fs.writeFileSync(letterFile, letter); } // disclosure is mandatory for batch 2+
     const extra = j.extra || {};
     if (JOBS[j.id]) continue;
+    const manual = extra.manual; // string: what the user must do by hand before submitting
     const meta = { company: j.company, title: j.title, quirks: j.quirks || '' };
     if (j.platform === 'ashby') JOBS[j.id] = { url: j.apply_url, platform: 'ashby', generic: true,
       text: [[/^(Full name|Name)\b/i, ME.name], [/^First name/i, ME.first], [/^Last name/i, ME.last], [/^Preferred (first )?name/i, ME.first],
@@ -107,10 +109,18 @@ if (fs.existsSync(`${BASE}/batch2.json`)) {
       picks: (extra.picks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]),
       files: [[/^Cover letter/i, letterFile]], agree: extra.agree ?? true, optionalAll: true, meta,
       answers: (extra.answers || []).map(([r, v]) => [new RegExp(r, 'i'), typeof v === 'string' && v.startsWith('re:') ? new RegExp(v.slice(3), 'i') : Array.isArray(v) ? v.map(x => new RegExp(x, 'i')) : v]) };
+    else if (j.platform === 'greenhouse') JOBS[j.id] = { url: j.apply_url, platform: 'greenhouse', generic: true, letter: `${j.id}.txt`,
+      extraText: [[/^Preferred First Name/i, ME.first], [/^LinkedIn/i, ME.linkedin], [/^(Website|Portfolio)/i, ME.github], [/^GitHub/i, ME.github],
+        ...(extra.text || []).map(([r, v]) => [new RegExp(r, 'i'), v])], optional: true,
+      selects: (extra.selects || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o, 'i')]),
+      checks: (extra.checks || []).map(r => new RegExp(r, 'i')), consentChecks: (extra.consentChecks || []).map(r => new RegExp(r, 'i')), meta,
+      answers: (extra.answers || []).map(([r, v]) => [new RegExp(r, 'i'), typeof v === 'string' && v.startsWith('re:') ? new RegExp(v.slice(3), 'i') : Array.isArray(v) ? v.map(x => new RegExp(x, 'i')) : v]) };
     else if (j.platform === 'teamtailor') JOBS[j.id] = { url: j.apply_url, platform: 'teamtailor', generic: true, letterText: letter,
       extraText: (extra.text || []).map(([r, v]) => [new RegExp(r, 'i'), v]),
       picks: (extra.picks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]),
       consent: [/(privacy|tietosuoja|personal data|I agree|I have read)/i], meta };
+    if (manual && JOBS[j.id]) JOBS[j.id].manual = manual;
+    if (extra.locationFallback && JOBS[j.id]) JOBS[j.id].locationFallback = extra.locationFallback;
   }
 }
 
@@ -215,12 +225,12 @@ async function fillGreenhouse(page, job, issues) {
   // "Country" here is the phone dial-code picker (options like "Germany +49")
   await ghTypeSelect(page, /^Country/i, 'Germany', /^Germany \+49/i, issues);
   await page.fill('#phone', ME.phoneLocal).catch(() => issues.push('phone fill failed'));
-  await ghTypeSelect(page, /^Location \(City\)/i, 'Helsinki', /Helsinki/i, issues);
+  if (await page.locator('#candidate-location').count()) await ghTypeSelect(page, /^Location \(City\)/i, 'Helsinki', /Helsinki/i, issues);
   await page.locator('input[type=file]#resume, input[type=file]').first().setInputFiles(RESUME);
   if (job.letter) {
     const cl = page.locator('input[type=file]#cover_letter');
     if (await cl.count()) await cl.setInputFiles(`${BASE}/letters/${job.letter}`);
-    else issues.push('no cover letter input');
+    else if (!job.generic) issues.push('no cover letter input'); // some (embed) forms have no cover-letter field
   }
   for (const [re, v] of job.extraText || []) await fill(page, re, v, issues, /LinkedIn|Website|Github|Preferred/i.test(re.source));
   for (const re of job.checks || []) await check(page, re, issues);
@@ -229,6 +239,54 @@ async function fillGreenhouse(page, job, issues) {
     await ghSelect(page, re, opt, issues);
   }
   for (const re of job.consentChecks || []) await check(page, re, issues);
+  await ghSchemaPass(page, job, issues);
+}
+// ---------- Greenhouse schema pass ----------
+// The public board API lists every question with its input name (question_<id>) and options.
+// Answer still-empty required questions from per-job `answers` + ASHBY_DEFAULTS, then report anything left.
+async function ghSchemaPass(page, job, issues) {
+  // job-boards[.eu].greenhouse.io/<board>/jobs/<id>  or  .../embed/job_app?for=<board>&token=<id>
+  const eu = ''; // the boards-api host serves EU boards too (boards-api.eu... doesn't resolve)
+  const m = job.url.match(/greenhouse\.io\/([^/?]+)\/jobs\/(\d+)/) || job.url.match(/[?&]for=([^&]+)&token=(\d+)/);
+  if (!m) return;
+  const d = await fetch(`https://boards-api${eu}.greenhouse.io/v1/boards/${m[1]}/jobs/${m[2]}?questions=true`).then(r => r.json()).catch(() => null);
+  if (!d) { issues.push('gh schema fetch failed'); return; }
+  const qs = [...(d.questions || []), ...((d.location_questions) || [])];
+  for (const q of qs) {
+    if (!q.required) continue;
+    for (const f of q.fields) {
+      if (/^(first_name|last_name|email|phone|resume|resume_text|cover_letter|cover_letter_text)$/.test(f.name)) continue;
+      const el = page.locator(`[id="${f.name}"], [name="${f.name}"]`).first();
+      if (!(await el.count())) continue;
+      const filled = await el.evaluate(e => {
+        if (e.type === 'file') return e.files.length > 0;
+        if (e.getAttribute('role') === 'combobox') return !!e.closest('[class*=select__control]')?.querySelector('[class*=single-value], [class*=multi-value]');
+        if (e.type === 'checkbox') return !!document.querySelector(`input[name="${e.name}"]:checked`);
+        return !!e.value.trim();
+      }).catch(() => false);
+      if (filled) continue;
+      const label = q.label.replace(/\s+/g, ' ').trim();
+      const ans = [...(job.answers || []), ...ASHBY_DEFAULTS].find(([re]) => re.test(label))?.[1];
+      if (ans === undefined) { issues.push('UNANSWERED: ' + label.slice(0, 100)); continue; }
+      try {
+        if (/select/.test(f.type)) {
+          const opts = (f.values || []).map(v => v.label);
+          for (const a of Array.isArray(ans) ? ans : [ans]) {
+            const re = a === true ? /^Yes/i : a === false ? /^No/i : a instanceof RegExp ? a : new RegExp('^' + String(a).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+            const want = opts.find(o => re.test(o.trim()));
+            if (!want) { issues.push(`no option ${re} for ${label.slice(0, 60)}`); continue; }
+            const boxes = page.locator(`input[type=checkbox][name*="${f.name}"], input[type=checkbox][id*="${f.name}"]`);
+            if (/multi/.test(f.type) && (await boxes.count())) await page.locator(`label`).filter({ hasText: new RegExp('^\\s*' + want.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$') }).first().click();
+            else { await el.click(); await page.waitForTimeout(400); await page.locator('.select__option').filter({ hasText: want.trim() }).first().click({ timeout: 5000 }); }
+          }
+        } else if (f.type === 'input_file') { issues.push('UNANSWERED file: ' + label.slice(0, 60)); }
+        else {
+          const v = typeof ans === 'boolean' ? (ans ? 'Yes' : 'No') : ans?.loc ? 'Helsinki, Finland' : typeof ans === 'object' && !(ans instanceof RegExp) ? (ans.text ?? ans.date) : String(ans);
+          await el.fill(v);
+        }
+      } catch (e) { issues.push(`fill failed: ${label.slice(0, 60)} (${e.message.split('\n')[0].slice(0, 80)})`); }
+    }
+  }
 }
 async function fillAshby(page, job, issues) {
   await page.waitForSelector('form input:not([type=hidden]), input[type=email]', { timeout: 30000 });
@@ -267,6 +325,8 @@ async function fillAshby(page, job, issues) {
 // Every field container in the DOM carries data-field-path = schema path, so we can target fields exactly.
 // After the label-based fill, this pass answers any still-empty required field by type, then verifies all of them.
 const ASHBY_DEFAULTS = [ // [title regex, answer]; answers come from logs/particulars.md, never invented
+  [/^(Are you|Do you) (currently )?(live|living|located|based|resid)/i, true], // yes/no residence questions (Finland)
+  [/work permit|working permit|EU work/i, true],
   [/^(Full name|Name|First and Last name)/i, ME.name], [/^(Legal )?First name/i, ME.first], [/^(Legal )?Last name/i, ME.last],
   [/^Email/i, ME.email], [/^Phone|Mobile/i, ME.phone], [/LinkedIn/i, ME.linkedin], [/GitHub Username/i, 'gartenfeld'], [/GitHub/i, ME.github],
   [/^(Website|Portfolio)/i, ME.github],
@@ -349,7 +409,26 @@ async function fillTeamtailor(page, job, issues) {
   if (job.letterText) await fill(page, /Cover letter/i, job.letterText, issues, true);
   for (const [re, v] of job.extraText || []) await fill(page, re, v, issues);
   for (const re of job.checks || []) await check(page, re, issues);
-  for (const [re, opt] of job.picks || []) await pickInGroup(page, re, opt, issues);
+  // Teamtailor "Locations" group (candidate[location_ids][], radios or checkboxes): often required but not
+  // flagged as required in the DOM. Prefer Helsinki/Espoo, else the job's `locationFallback` (e.g. Stockholm).
+  const locs = page.locator('input[name="candidate[location_ids][]"], input[name="candidate[location_ids]"]');
+  if (await locs.count()) {
+    const labels = await locs.evaluateAll(els => els.map(e => e.labels?.[0]?.textContent.trim() || ''));
+    let i = labels.findIndex(l => /Helsinki/i.test(l));
+    if (i < 0) i = labels.findIndex(l => /Espoo|Finland|Remote/i.test(l));
+    if (i < 0 && job.locationFallback) i = labels.findIndex(l => new RegExp(job.locationFallback, 'i').test(l));
+    if (i >= 0) await locs.nth(i).check({ force: true }).catch(() => locs.nth(i).click({ force: true }));
+    else issues.push('EMPTY REQUIRED: Teamtailor location (no Helsinki option): ' + labels.join(' / '));
+  }
+  for (const [re, opt] of job.picks || []) {
+    const sel = await afterLabel(page, re, 'select', 'data-sel');
+    if (sel) { // dropdown variant of a choice question
+      const opts = await sel.locator('option').allInnerTexts();
+      const want = opts.find(o => opt.test(o.trim()));
+      if (want) { await sel.selectOption({ label: want }); continue; }
+    }
+    await pickInGroup(page, re, opt, issues);
+  }
   for (const re of job.consent || []) {
     if (job.generic) { const boxes = page.getByLabel(re); const n = await boxes.count(); for (let i = 0; i < n; i++) { const lab = await boxes.nth(i).evaluate(e => (e.labels?.[0]?.textContent || '')); if (/Required|\*/.test(lab) || /privacy|tietosuoja|personal data/i.test(lab) && !/future|contact me/i.test(lab)) await boxes.nth(i).check({ force: true }).catch(() => {}); } }
     else await check(page, re, issues);
@@ -390,11 +469,16 @@ const SUBMIT = /^(submit application|submit|send application|lähetä hakemus|l�
 async function submitAndWait(page, job) {
   const btn = page.getByRole('button', { name: SUBMIT }).last();
   const alt = page.locator('input[type=submit]').last();
-  if (await btn.count()) await btn.click(); else await alt.click();
-  log(job.id, 'submit clicked; if a reCAPTCHA appears, please solve it in the browser window');
+  if (job.manual) { // the form asks for something only the user should write: they finish it and click Submit
+    await page.bringToFront();
+    log(job.id, 'ACTION NEEDED: please write the remaining answer yourself, then click Submit in the browser window (', job.manual, ')');
+  } else {
+    if (await btn.count()) await btn.click(); else await alt.click();
+    log(job.id, 'submit clicked; if a reCAPTCHA appears, please solve it in the browser window');
+  }
   const ok = /thank you|thanks for applying|application (was |has been )?(submitted|received)|kiitos|we.ve received|successfully/i;
   const deadline = Date.now() + 10 * 60 * 1000;
-  let resubmitted = false;
+  let resubmitted = false, errStreak = 0;
   while (Date.now() < deadline) {
     await page.waitForTimeout(2000);
     const body = await page.locator('body').innerText().catch(() => '');
@@ -403,7 +487,10 @@ async function submitAndWait(page, job) {
     if (/confirm your (email|application)|check your (inbox|email)|verify your email|sent you an email|vahvista/i.test(body)) return 'submitted-pending-email';
     const err = await page.locator('[class*=error]:visible, [role=alert]:visible').allInnerTexts().catch(() => []);
     const errs = err.map(s => s.trim()).filter(s => s && !/recaptcha/i.test(s));
-    if (errs.length) return 'validation: ' + errs.join(' | ').slice(0, 400);
+    // only treat errors as final once they persist (forms show transient "Required" hints while submitting)
+    errStreak = errs.length ? errStreak + 1 : 0;
+    if (/already (applied|submitted)|olet jo hakenut/i.test(body)) return 'already applied';
+    if (errStreak >= 4 && !job.manual) return 'validation: ' + errs.join(' | ').slice(0, 400);
     // after the human solves a checkbox captcha, some forms need submit pressed again
     const solved = await page.evaluate(() => [...document.querySelectorAll('textarea[name=g-recaptcha-response]')].some(t => t.value)).catch(() => false);
     if (solved && !resubmitted && Date.now() > deadline - 9.5 * 60 * 1000) {

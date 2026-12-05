@@ -26,6 +26,22 @@ ask only about new kinds of questions, and add the answer here.
 | English proficiency | Native / Proficient (C2) | — |
 | Years of relevant experience | More than 10 | — |
 | Notice period | Up to 4 weeks | Consistent with a January 2027 start |
+| Languages spoken | English, German (plus basic Finnish) | Nebius |
+| Cloud / production experience | Deep with one provider: built, deployed and operated production services | Cast AI, Mozilla |
+| Kubernetes | Used as a developer (containerised apps deployed on cloud Kubernetes) | Cast AI |
+| On-call rotation (24/7, every 6–8 weeks) | Can participate | Cast AI |
+| DB performance tuning, team lead/mentoring, pre-sales, embedded Linux | **No** to all (none selected) | Cast AI, QOCO, Eficode; Distance Technologies dropped |
+| Go experience | None | Cast AI, SSH |
+| Infrastructure as code (Terraform etc.) in production | Not stated, answered "not used, willing to learn" | Mozilla |
+| Current employer / title | University of Helsinki / Doctoral Researcher (Computer Science) | From the resume |
+| Contract type | Direct employment | — |
+| Random answers to personal questions | User allowed it (batch 3), but the agent asks instead for factual claims and only picks freely for preferences | — |
+| Retrieval with embeddings + vector/graph DB | Yes, hands-on | Truvio |
+| LLM apps in production | Personal/internal only (answer No to strict "production" Yes/No) | StackBlitz, Etlia, WhiteTech |
+| US-hours availability (e.g. 17:00–20:00 Helsinki) | No; skip such roles | StackBlitz skipped |
+| Working-time split (coding / architecture / management) | 80 / 20 / 0 | WhiteTech |
+| Commercial fintech experience | No | — |
+| Questions that ask to be written personally (no AI) | Answer them normally from known facts; the user doesn't want to hand-write | N.Rich "Your AI setup" |
 | Disclosure (2nd batch onward) | Fine-print note: submitted automatically by the user's own custom agent pipeline, under supervision | Text in `scripts/apply.mjs` (`FINE`) |
 
 Contact and links: david@rosson.au · +49 163 6831885 · github.com/gartenfeld · linkedin.com/in/gartenfeld · suomesta.substack.com

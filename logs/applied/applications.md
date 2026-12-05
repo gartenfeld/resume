@@ -19,11 +19,11 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Resume: ta
 | 14:42 | Air Apps | Frontend Web Developer | Ashby | ✅ Success | Remote (Helsinki); start date is a date field; Location combobox |
 | 14:43 | Aimbition (Sevendos) | Senior AI-Native Software Engineer – DevOps & Platform | Teamtailor | ✅ Success | Required "Locations" checkbox group; first attempt rejected and resubmitted; `&` rendered as `&amp;` |
 | 15:11 | NestAI | Senior Full Stack Engineer | Teamtailor | ✅ Success | Email confirmation link required (user confirmed); Locations checkbox (Helsinki); fine-print disclosure from this batch on |
-| 15:13 | Codento | Senior AI Engineer | teamtailor | ✅ Success |  Email confirmation link required (user clicks it). |
+| 15:13 | Codento | Senior AI Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
 | 15:13 | Linear | Senior / Staff Product Engineer | ashby | ✅ Success | — |
 | 15:13 | Wayflyer | Frontend Software Engineer | ashby | ✅ Success | — |
-| 15:14 | IQM Quantum Computers | Agentic Calibration Engineer | teamtailor | ✅ Success |  Email confirmation link required (user clicks it). |
-| 15:15 | QuTwo | AI Engineer | teamtailor | ✅ Success |  Email confirmation link required (user clicks it). |
+| 15:14 | IQM Quantum Computers | Agentic Calibration Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 15:15 | QuTwo | AI Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
 | 15:15 | Railway | Senior Product Engineer, Scalability | ashby | ✅ Success | — |
 | 15:16 | Cohere | Member of Technical Staff, Agentic Environments | ashby | ✅ Success | — |
 | 15:16 | LangChain | Software Engineer, Infrastructure | ashby | ✅ Success | — |
@@ -37,7 +37,38 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Resume: ta
 | 15:26 | RobCo | Senior Full Stack Engineer, Agentic Workflows | ashby | ✅ Success | — |
 | 15:26 | n8n | Senior Product Engineer (TS/NodeJS/Vue) | ashby | ✅ Success | — |
 | 15:27 | Oura | Tech Lead Manager – HealthOS Platform | greenhouse | ✅ Success | Greenhouse; short form (no custom questions) |
+| 16:00 | Agileday | Design Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:01 | Meru Health | Head of Engineering | greenhouse | ✅ Success | Greenhouse; no custom questions |
+| 16:01 | Ashby | Senior Software Engineer, Product Engineering - EU | ashby | ✅ Success | — |
+| 16:01 | Reaktor | Lead Developer | ashby | ✅ Success | — |
+| 16:02 | Supermetrics | Staff Site Reliability Engineer (Staff Platform Engineer) | greenhouse | ✅ Success | — |
+| 16:03 | Cast AI | Senior Software Engineer | AI Agents & Cloud Platform (Cast Pilot team) | greenhouse | ✅ Success | — |
+| 16:04 | AlphaSense | Principal Engineer - Core Cloud Platform | greenhouse | ✅ Success | — |
+| 16:04 | Pacera | Developer Experience Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:04 | Capalo AI | Senior Backend Engineer – Cloud Infrastructure | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:05 | Solita | AI Full-Stack Developer | greenhouse | ✅ Success | — |
+| 16:06 | Mozilla | Staff Software Engineer, Tools & Systems | greenhouse | ✅ Success | — |
+| 16:06 | Siili Solutions | AI Forward Deployed Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:06 | Wonderful | AI Enablement Engineer | ashby | ✅ Success | — |
+| 16:07 | Speechify | Software Engineer, AI Data - Helsinki, Finland | greenhouse | ✅ Success | — |
+| 16:07 | Modirum Platforms | Technical AI Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:07 | Eficode | Lead AI Consultant | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:08 | Nebius | Senior/Staff Site Reliability Engineer (Server Infrastructure) | greenhouse | ✅ Success | — |
+| 16:08 | UpCloud | Marketing Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:08 | QOCO Systems | Engineering Manager | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:08 | SSH Communications Security | Software Engineer (PrivX) | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
+| 16:32 | Frends | AI Integration Engineer | teamtailor | ✅ Success |  Email confirmation link required (user clicks it). |
+| 16:33 | WhiteTech | (FDE)/ AI Solutions Engineer | greenhouse | ✅ Success | — |
+| 16:34 | Mastra | AI Engineer | ashby | ✅ Success | — |
+| 16:39 | Etlia | Lead AI Engineer / Etlia | teamtailor | ✅ Success | Via recruiting agency Ilmiö |
+| 16:39 | Futurice | Data & AI Principal (Technical) | teamtailor | ✅ Success | — |
+| 16:40 | Brillian | AI Engineer (ongoing) | teamtailor | ✅ Success | — |
+| ~14:33 | Aurora Live | AI Driven Full Stack Developer | teamtailor | ✅ Success | Script misread a transient 'Required' hint as a validation error; the page then said already applied |
+| ~14:40 | Truvio | AI Engineer | teamtailor | ✅ Success | Locations radio has no Helsinki (picked Stockholm); required salary (EUR); false "Required" alarm, user confirmed it went through |
+| ~14:40 | N.Rich | Senior Software Engineer (Backend, AI) | teamtailor | ✅ Success | 'Your AI setup' free-text question; false "Required" alarm, user confirmed it went through |
 
 Not submitted: Wolt Senior Software Engineer (stopped, one per company); ICEYE (skipped by user, SUPO citizenship/permanent-residency questions); Nordea and OP (skipped by user, SuccessFactors account needed). Batch 2: The Upright Project (Lever, hCaptcha verification error, discarded by user); Netlight (graduation-year question not answerable from the resume); Supabase, Trust Wallet, Siena, Checkly (personal questions the resume can't answer).
 
-Pending email confirmation (user must click the emailed link): Codento, IQM, QuTwo.
+Email verification links: all clicked by the user (Codento, IQM, QuTwo, Agileday, Pacera, Capalo AI, Siili, Modirum, Eficode, UpCloud, QOCO, SSH).
+
+Batch 3 dropped (poor fit or questions not answerable): DuckDuckGo (Perl), EnergyHub (junior, asks age), Huawei (off-profile), The Flex (asks age and nationality), SearchApi (contractor), Fellowmind (Finnish likely), Distance Technologies (embedded Linux essay).
