@@ -72,3 +72,5 @@ Not submitted: Wolt Senior Software Engineer (stopped, one per company); ICEYE (
 Email verification links: all clicked by the user (Codento, IQM, QuTwo, Agileday, Pacera, Capalo AI, Siili, Modirum, Eficode, UpCloud, QOCO, SSH).
 
 Batch 3 dropped (poor fit or questions not answerable): DuckDuckGo (Perl), EnergyHub (junior, asks age), Huawei (off-profile), The Flex (asks age and nationality), SearchApi (contractor), Fellowmind (Finnish likely), Distance Technologies (embedded Linux essay).
+
+Monitor mon_c108f879 (2026-12-06), not applied: Siili Solutions Forward Deployed Data & Integration Engineer (already applied to Siili; one per company); Begun "AI Engineer ($200/hr)" (gig contract on an AI-training expert marketplace, account plus AI voice screen; not direct employment).
