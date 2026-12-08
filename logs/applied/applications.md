@@ -74,3 +74,13 @@ Email verification links: all clicked by the user (Codento, IQM, QuTwo, Agileday
 Batch 3 dropped (poor fit or questions not answerable): DuckDuckGo (Perl), EnergyHub (junior, asks age), Huawei (off-profile), The Flex (asks age and nationality), SearchApi (contractor), Fellowmind (Finnish likely), Distance Technologies (embedded Linux essay).
 
 Monitor mon_c108f879 (2026-12-06), not applied: Siili Solutions Forward Deployed Data & Integration Engineer (already applied to Siili; one per company); Begun "AI Engineer ($200/hr)" (gig contract on an AI-training expert marketplace, account plus AI voice screen; not direct employment).
+
+## 2026-12-08
+
+| Time | Company | Role | Platform | Status | Quirks (vs. norm) |
+|---|---|---|---|---|---|
+| 17:51 | Sofigate | AI Agent Engineer | teamtailor | ✅ Success | Gating question 'valid work permit in Finland?' enables the form; email verification link (confirmed by user). |
+| 17:51 | Aiven | GTM AI Engineer | aiven | ✅ Success | Aiven's own careers app (careers.aiven.io); cover letter as PDF; script missed the success page, user confirmed. |
+| 18:05 | VAELLA | Senior AI Engineer, Vision AI | curriculo | ✅ Success | Curriculo form; weak fit (computer vision), applied at user's request; letter states the gap |
+
+Batch 5 (2026-12-08), not applied: monitor mon_4b33d907e8e64d9e89e5d845 results unreadable over MCP (legacy v1), so candidates came from a search stand-in. Monitor results later pasted by the user: Accenture (Workday, opened for the user to sign in), IBM AI Engineer (Romania, login portal), Stripe FDA Marketing (closed, US), plus Siili and IQM (duplicates). Skipped: Norrin AI Engineer and Witted AI Architect (fluent Finnish required); Multiverse Computing Senior LLM Engineer (Barcelona, training-centred; user chose to skip after the screening questions); ICEYE AI Solutions Engineer (ICEYE skipped by user); Aiven Forward Deployed Engineer, AI (UK-based; applied to Aiven GTM AI Engineer instead); Aiven Senior Software Engineer, Agentic Team (closed). Already applied: Supermetrics, Agileday, Reaktor, Smartly, Siili, QuTwo, Starship.

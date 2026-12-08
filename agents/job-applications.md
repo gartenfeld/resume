@@ -327,3 +327,26 @@ the user's follow-up.
   "already applied" as its own outcome. Re-running Teamtailor is safe: it refuses duplicates.
 - Questions that say "write this yourself" (N.Rich "Your AI setup"): the user wants them answered
   automatically from known facts, not left for them. `extra.manual` still exists for true human-only steps.
+
+## 14. Batch-5 lessons (monitor check, 2026-12-08)
+
+- **Legacy v1 Keenable monitors aren't readable over MCP.** `get_deliveries` returns `not_found` for a v1 monitor id
+  and the shared feed stays empty, even after `trigger_monitor`. The results live at
+  `GET https://api.keenable.ai/v1/monitors/<id>/results` (header `X-API-Key`). Reading the key from the MCP config
+  was blocked by the permission classifier: the agent must not pull keys out of config files.
+  **Pipeline:** `KEENABLE_API_KEY=… node scripts/monitor-results.mjs` (the user keeps the key in their own shell
+  environment). It prints results new since the last run, marks `DUPE(<company>)` from the application log, and saves
+  `build/monitor-<id>.json`. Then check each NEW one: location (Helsinki/Finland or remote-EU), still open on the
+  employer's own page, platform (skip Workday/SuccessFactors/IBM-style login portals), one role per company.
+  A v2 copy (`mon_ae1291c83f8745cf`, reader `jobapps`) was also created, but it delivered nothing in its first
+  ~15 minutes, so don't rely on it.
+- **Aiven moved off Greenhouse** (board `aiven36` now 404s). Openings are listed in JSON-LD on
+  `https://aiven.io/careers/job` (links to `careers.aiven.io/openings/<id>`); the form is their own JS app at
+  `…/openings/<id>#apply`. `apply.mjs` platform `aiven` handles it: Yes/No pills are radios with ids
+  `q-<slug>-yes` / `-no`; file inputs take PDF/DOCX only, so the letter is rendered to PDF; consent checkbox is
+  inside its `label`. Check each role's country: Aiven's "Forward Deployed Engineer, AI" is UK-based.
+- **Teamtailor gating question**: Sofigate disables every field (`cursor-not-allowed` wrapper, "element is not
+  enabled") until "Do you currently have a valid work permit in Finland?" is answered. Batch `extra.prePicks`
+  answers such questions before the name fields.
+- A regex for "closed" on a raw Teamtailor page matches the privacy-policy text. Look for the posting's own notice.
+

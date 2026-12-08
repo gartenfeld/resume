@@ -118,7 +118,12 @@ for (const bf of batchFiles) {
     else if (j.platform === 'teamtailor') JOBS[j.id] = { url: j.apply_url, platform: 'teamtailor', generic: true, letterText: letter,
       extraText: (extra.text || []).map(([r, v]) => [new RegExp(r, 'i'), v]),
       picks: (extra.picks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]),
+      prePicks: (extra.prePicks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]), // gating questions that enable the rest of the form
       consent: [/(privacy|tietosuoja|personal data|I agree|I have read)/i], meta };
+    else if (j.platform === 'aiven') JOBS[j.id] = { url: j.apply_url, platform: 'aiven', generic: true, letterText: letter,
+      hear: extra.hear || 'Other', hearDetail: extra.hearDetail || 'Keenable web search (job aggregator listing)', meta };
+    else if (j.platform === 'curriculo') JOBS[j.id] = { url: j.apply_url, platform: 'curriculo', generic: true, letterText: letter,
+      project: extra.project || ME.github, meta };
     if (manual && JOBS[j.id]) JOBS[j.id].manual = manual;
     if (extra.locationFallback && JOBS[j.id]) JOBS[j.id].locationFallback = extra.locationFallback;
   }
@@ -400,6 +405,8 @@ async function ashbySchemaPass(page, job, issues) {
 async function fillTeamtailor(page, job, issues) {
   // dismiss cookie banner if present
   await page.getByRole('button', { name: /accept|hyväksy|reject|only necessary|decline/i }).first().click({ timeout: 3000 }).catch(() => {});
+  // Some forms (Sofigate) keep every field disabled until a gating question (e.g. "valid work permit in Finland?") is answered
+  for (const [re, opt] of job.prePicks || []) { await pickInGroup(page, re, opt, issues); await page.waitForTimeout(800); }
   await fill(page, /^First name/i, ME.first, issues);
   await fill(page, /^Last name/i, ME.last, issues);
   await fill(page, /^Email/i, ME.email, issues);
@@ -433,6 +440,63 @@ async function fillTeamtailor(page, job, issues) {
     if (job.generic) { const boxes = page.getByLabel(re); const n = await boxes.count(); for (let i = 0; i < n; i++) { const lab = await boxes.nth(i).evaluate(e => (e.labels?.[0]?.textContent || '')); if (/Required|\*/.test(lab) || /privacy|tietosuoja|personal data/i.test(lab) && !/future|contact me/i.test(lab)) await boxes.nth(i).check({ force: true }).catch(() => {}); } }
     else await check(page, re, issues);
   }
+}
+
+// Aiven's own careers app (careers.aiven.io/openings/<id>#apply; replaced their Greenhouse board in Dec 2026).
+// Fields have ids `q-<slug>`; file inputs take PDF/DOCX only, so the cover letter is rendered to PDF first.
+async function fillAiven(page, job, issues) {
+  await page.getByRole('button', { name: /^(Allow necessary|Accept All Cookies)$/i }).first().click({ timeout: 3000 }).catch(() => {});
+  await page.waitForSelector('input[type=file]#q-resume', { state: 'attached', timeout: 30000 });
+  await fill(page, /^First name/i, ME.first, issues);
+  await fill(page, /^Last name/i, ME.last, issues);
+  await fill(page, /^Email/i, ME.email, issues);
+  await fill(page, /^Phone Number/i, ME.phone, issues, true);
+  await fill(page, /^LinkedIn Profile/i, ME.linkedin, issues);
+  await fill(page, /^Location/i, 'Helsinki, Finland', issues);
+  const sel = await afterLabel(page, /^How did you hear about this job\?/i, 'select', 'data-sel');
+  if (sel) await sel.selectOption({ label: job.hear }); else issues.push('no "how did you hear" select');
+  await fill(page, /^If you answered Aiven Employee/i, job.hearDetail, issues, true);
+  // Yes/No pills: radios with ids q-<slug>-yes / q-<slug>-no (label text is "Yes"/"No", shown uppercase via CSS)
+  for (const [slug, ans] of [['q-are_you_authorized_to_work', 'yes'], ['q-would_you_need_support', 'no']]) {
+    const r = page.locator(`input[type=radio][id^="${slug}"][id$="-${ans}"]`).first();
+    if (!(await r.count())) { issues.push(`no radio ${slug}-${ans}`); continue; }
+    await r.check({ force: true }).catch(() => r.evaluate(e => e.closest('label').click()));
+    if (!(await r.isChecked())) issues.push(`radio ${slug}-${ans} did not register`);
+  }
+  await page.locator('input[type=file]#q-resume').setInputFiles(RESUME);
+  if (job.letterText) {
+    const pdf = `${BASE}/letters/${job.id}.pdf`;
+    const lp = await page.context().newPage();
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    await lp.setContent(`<pre style="font:11pt/1.45 Arial,sans-serif;white-space:pre-wrap;margin:0">${esc(job.letterText)}</pre>`);
+    await lp.pdf({ path: pdf, format: 'A4', margin: { top: '2cm', bottom: '2cm', left: '2.2cm', right: '2.2cm' } }).catch(e => issues.push('letter pdf: ' + String(e).slice(0, 80)));
+    await lp.close();
+    if (fs.existsSync(pdf)) await page.locator('input[type=file][id^="q-cover_letter"]').setInputFiles(pdf);
+  }
+  const consent = page.locator('label').filter({ hasText: /I have read and acknowledge how Aiven will process my personal data/i }).locator('input[type=checkbox]').first();
+  if (await consent.count()) { await consent.check({ force: true }).catch(() => consent.evaluate(e => e.click())); if (!(await consent.isChecked())) issues.push('consent checkbox did not register'); }
+  else issues.push('no consent checkbox');
+}
+
+// Curriculo (jobs.curriculo.me/<org>/job/<uuid>): one form on the job page. Fixed ids name/email/phone/cover_letter,
+// resume file #resume-input; the company's own required question is a textarea with id custom_<x>.
+async function fillCurriculo(page, job, issues) {
+  await page.getByRole('button', { name: /^(Application|Apply for this Job)$/i }).first().click({ timeout: 3000 }).catch(() => {});
+  await page.waitForSelector('#name', { timeout: 30000 });
+  // The resume input is also an "Autofill from resume" box: upload first, wait for autofill to finish, then overwrite.
+  await page.locator('#resume-input').setInputFiles(RESUME);
+  // Submit stays disabled while the upload/autofill runs
+  await page.waitForFunction(() => { const b = [...document.querySelectorAll('button')].find(x => /^Submit application$/i.test(x.innerText.trim())); return b && !b.disabled; }, null, { timeout: 60000 })
+    .catch(() => issues.push('resume upload/autofill did not finish'));
+  await page.waitForTimeout(1500);
+  await page.locator('#name').fill(ME.name);
+  await page.locator('#email').fill(ME.email);
+  await page.locator('#phone').fill(ME.phone).catch(() => {});
+  if (await page.getByRole('button', { name: /^Submit application$/i }).isDisabled()) issues.push('submit button still disabled');
+  if (job.letterText) await page.locator('#cover_letter').fill(job.letterText);
+  const custom = page.locator('textarea[id^="custom_"]');
+  const n = await custom.count();
+  if (n === 1) await custom.fill(job.project); else issues.push(`expected 1 custom question, found ${n}`);
 }
 
 // Lever: fixed `name=` attributes for core fields; custom "cards" questions are matched by their visible question text.
@@ -535,6 +599,8 @@ for (const id of ids) {
     if (job.platform === 'greenhouse') await fillGreenhouse(page, job, issues);
     else if (job.platform === 'ashby') await fillAshby(page, job, issues);
     else if (job.platform === 'lever') await fillLever(page, job, issues);
+    else if (job.platform === 'aiven') await fillAiven(page, job, issues);
+    else if (job.platform === 'curriculo') await fillCurriculo(page, job, issues);
     else await fillTeamtailor(page, job, issues);
     await page.waitForTimeout(1500);
     const emptyReq = await page.evaluate(() => {

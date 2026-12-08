@@ -11,6 +11,7 @@ Generated files (PDFs, letters, Chrome profiles, screenshots, results) go to `$J
 | `scan-ats-boards.sh "<loc regex>" gh:<board> ashby:<org> lever:<co> …` | List open engineer/developer roles at a location from public Greenhouse, Ashby and Lever APIs, newest first |
 | `tailor-resume.sh <out-dir> [edits.py]` | Copy `src/resume.tex`, apply edits, build with XeLaTeX, enforce **one page**, write `David_Rosson_Resume.pdf` |
 | `inspect-forms.mjs jobs.json [fields.json]` | Load each application form headlessly; print label / type / required for every field (`jobs.json` = `[{id, url}]`) |
+| `monitor-results.mjs [monitorId] [--all]` | Read a Keenable monitor's results over REST (needed for legacy v1 monitors; default `mon_4b33d907e8e64d9e89e5d845`), mark companies already in the application log as `DUPE`, print only results new since the last run. Needs `KEENABLE_API_KEY` in the environment |
 | `apply.mjs [--dry] [--headless] [jobId …]` | Fill forms (Greenhouse, Ashby, Teamtailor, Lever) in a visible Chrome window. Live mode clicks Submit and waits up to 10 minutes for the human to clear reCAPTCHA or emailed codes. Results go to `$JOBAPP_DIR/results.json`; each confirmed success adds a row to `../logs/applied/applications.md` |
 
 `apply.mjs` notes:

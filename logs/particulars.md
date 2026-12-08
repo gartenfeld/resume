@@ -7,6 +7,7 @@ ask only about new kinds of questions, and add the answer here.
 |---|---|---|
 | Current location | Helsinki, Finland | The +49 phone number is still valid. Don't infer location from it. |
 | Right to work in Finland | Yes, full-time | — |
+| Valid work permit in Finland (gating question) | Yes | Sofigate |
 | Visa sponsorship | Not needed, now or in future | — |
 | Office attendance | Can work from a Helsinki office weekly (hybrid OK) | — |
 | Salary, optional fields | Leave blank | — |
@@ -31,6 +32,7 @@ ask only about new kinds of questions, and add the answer here.
 | Kubernetes | Used as a developer (containerised apps deployed on cloud Kubernetes) | Cast AI |
 | On-call rotation (24/7, every 6–8 weeks) | Can participate | Cast AI |
 | DB performance tuning, team lead/mentoring, pre-sales, embedded Linux | **No** to all (none selected) | Cast AI, QOCO, Eficode; Distance Technologies dropped |
+| Distributed model training (FSDP/DeepSpeed/Megatron, multi-node) | No | Multiverse (skipped by user: training-centred role) |
 | Go experience | None | Cast AI, SSH |
 | Infrastructure as code (Terraform etc.) in production | Not stated, answered "not used, willing to learn" | Mozilla |
 | Current employer / title | University of Helsinki / Doctoral Researcher (Computer Science) | From the resume |
