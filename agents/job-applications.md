@@ -86,6 +86,11 @@ spoof user agents to get around blocks: the harness refused it, and it's the wro
 Use curl as-is, or read the form in the real browser.
 
 ### Fit check (tell the user rather than silently skipping)
+- **Skip spy jobs.** Skip intelligence/defence-intel roles: postings needing national or NATO security clearance at the highest level (Top Secret / COSMIC TOP SECRET / "highest level"), or work for intelligence or military customers as the core of the job. Example: ICEYE Forward Deployed AI Engineer, Finland (2026-12-14: highest-level NATO clearance and C2 Finnish). Ordinary "clearance eligibility" or citizenship questions on otherwise normal roles are fine.
+- **Hard rule: Finnish employment contract.** Either the company's own Finnish entity/office, or an EoR service (Deel,
+  Remote.com, Oyster…) employing the user in Finland. Companies hiring remotely across the EU often use EoR, so
+  "anywhere in Europe" roles can qualify. Skip roles whose employing-country list omits Finland, and B2B/contract roles
+  abroad. Check this before anything else on remote-Europe roles; if unclear, ask the user.
 - Weak fits for this profile (React/TS frontend, full stack, data viz, NLP/LLM, platform):
   backend Go/Kotlin/Cassandra roles (e.g. Wolt Senior SWE with its Go/Cassandra quiz), dbt
   analytics-engineer roles, Go/identity-management (IAM) roles, and roles requiring fluent Finnish (Reaktor).
@@ -255,8 +260,9 @@ the user's follow-up.
 - Ashby "desired salary" may be **per month** (ICEYE says so in its help text). Read field
   descriptions before entering numbers.
 - Read security-check questions literally. ICEYE asks for **citizenship** and **permanent
-  residency** (two separate required fields), not countries lived in. Ask the user in those exact
-  terms.
+  residency** (two separate required fields), not countries lived in. The user holds **German (EU)
+  and Australian** passports (2026-12-14); always lead with German, so don't skip roles over these questions. For the residency field, ask
+  the user in those exact terms if it's not covered in `logs/particulars.md`.
 - Teamtailor checkbox groups (e.g. "Locations: Helsinki / Tampere") are required groups. Tick
   them via the group label. `getByLabel(/^Helsinki$/)` silently failed.
 - Teamtailor showed `&` from a cover letter as `&amp;`. Avoid `&` in letter text.
@@ -377,3 +383,22 @@ the user's follow-up.
   copy of the overhauled `src/resume.tex`) without replacing the default `build/David_Rosson_Resume.pdf`.
 - **Log status convention** (user request): `⚪ Applied <date>` (neutral), `🔴 Rejected <date>` (from emails in
   `build/emails/nos/`), `🟠 Closed <date>` (role withdrawn). `appendLog` writes the ⚪ form.
+
+## 16. Batch-7 lessons (own-pipeline discovery, 2026-12-14)
+
+- **Discovery that worked better than the monitor** (user's verdict: the monitor brings many bad leads): (1) `scan-ats-boards.sh`
+  over ~150 Greenhouse/Ashby/Lever slugs of Helsinki and remote-EU AI companies, filtered by AI title terms;
+  (2) `search_web_pages` restricted with `site: teamtailor.com` (Finnish companies mostly use Teamtailor, which has no
+  listing API); (3) one remote-EU search, then find the employer's own ATS posting via the public APIs
+  (`api.ashbyhq.com/posting-api/job-board/<org>` includes `secondaryLocations`, `isRemote` and `descriptionPlain`).
+  Helsinki-only AI roles are nearly used up. Most new fits are remote-Europe roles.
+- Fetch summaries misjudge time zones: Finland is CET+1, inside "CET±2" windows (one summary wrongly excluded JUPUS).
+- Blockers found on the employer page, not the aggregator: Flyps (Polish C2), MAIA (must live in Germany), Volue
+  (C#/.NET), Evli via Talented (fluent Finnish), Nextlane (legacy COBOL/Delphi), Supercell (Ashby `/application` 404).
+- **Read the dry-run screenshots, again.** Two problems were invisible in the "ok" log: Paysend's required CV-retention
+  consent (worded "keep your CV on file…", no "privacy"; the Teamtailor consent regex now also matches
+  `keep your (CV|data)|data protection`) and Pennylane's right-to-work note listing its employing countries (no Finland).
+- The user is a **German citizen** (see `logs/particulars.md`). That answers "right to work in <EU country>" questions,
+  and the resume header now says so.
+- Ashby forms that label the name field "Your name" need `extra.text` `["^Your name", "David Rosson"]`; the generic
+  mapping only knows "Name"/"Full name".

@@ -15,9 +15,12 @@ ask only about new kinds of questions, and add the answer here.
 | Start date / availability | From January 2027 (flexible) | Date fields: 01/01/2027 |
 | Finnish proficiency | Basics | Not a working language; avoid roles requiring Finnish |
 | Demographic surveys (gender, ethnicity, veteran, disability, age, pronouns) | Decline / prefer not to self-identify | — |
-| Citizenship, passport, permanent residency | Not provided; **skip roles that require them** | User skipped ICEYE (SUPO check); Supabase skipped for the same reason |
+| Citizenship | **German** (EU citizen), stated by the user 2026-12-14; shown on the resume header. Answer "right to work in <EU country>" questions Yes | Pennylane (lists FR/ES/PT/DE/IT/… but not FI) |
+| Passports / citizenship (security-check forms) | **Lead with German (EU)**; also Australian (stated 2026-12-14). Single-choice: Germany. Free text: "German (EU); also Australian". Don't skip roles over passport or clearance-eligibility questions. Residency: Finland (Helsinki). Ask first about passport numbers, already-held clearances, or Finnish-citizenship-only roles | ICEYE and Supabase were skipped before this |
+| Spy / high-clearance roles | **Skip.** Skip intelligence/defence-intel roles: postings needing national or NATO security clearance at the highest level (Top Secret / COSMIC TOP SECRET / "highest level"), or work for intelligence or military customers as the core of the job. Example: ICEYE Forward Deployed AI Engineer, Finland (2026-12-14: highest-level NATO clearance and C2 Finnish). Ordinary "clearance eligibility" or citizenship questions on otherwise normal roles are fine. | ICEYE FDE Finland |
 | Account-based ATS (SAP SuccessFactors, Workday) | Skip | User skipped Nordea and OP |
 | Applications per company | One (best-fit role) | — |
+| **Employer of record** | **Hard requirement: Finnish employment contract**, via the company's Finnish entity **or an EoR service** (Deel, Remote.com, Oyster…) employing in Finland. Remote-EU companies that hire widely often use EoR, so those are OK. Skip fixed employing-country lists without Finland, and B2B/contract abroad | Stated 2026-12-14, after Pennylane and Paysend were sent |
 | Interview recording consent (AI notetaker) | Consent | WandAI, Dash0 |
 | Live coding interview without AI | Comfortable | ElevenLabs |
 | Used ElevenLabs products | Yes | ElevenLabs |

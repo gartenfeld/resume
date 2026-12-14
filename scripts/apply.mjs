@@ -119,7 +119,7 @@ for (const bf of batchFiles) {
       extraText: (extra.text || []).map(([r, v]) => [new RegExp(r, 'i'), v]),
       picks: (extra.picks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]),
       prePicks: (extra.prePicks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]), // gating questions that enable the rest of the form
-      consent: [/(privacy|tietosuoja|personal data|I agree|I have read)/i], meta };
+      consent: [/(privacy|tietosuoja|personal data|I agree|I have read|keep your (CV|data)|data protection)/i], meta };
     else if (j.platform === 'aiven') JOBS[j.id] = { url: j.apply_url, platform: 'aiven', generic: true, letterText: letter,
       hear: extra.hear || 'Other', hearDetail: extra.hearDetail || 'Keenable web search (job aggregator listing)', meta };
     else if (j.platform === 'curriculo') JOBS[j.id] = { url: j.apply_url, platform: 'curriculo', generic: true, letterText: letter,

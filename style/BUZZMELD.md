@@ -81,6 +81,11 @@ header.** Finnish employers filter on it.
   solutions end to end".
 - Priority to people who built AI solutions **on cloud and data platforms**.
 
+### Eficode (Lead AI Consultant): the stated reason
+"In this role, you will bring the technical credibility to the sales meeting and **prior pre-sales experience is
+important**." Advisory/consulting AI roles screen on pre-sales. The candidate has said no to pre-sales
+(`logs/particulars.md`). Don't imply it; deprioritise consulting roles that lead with pre-sales.
+
 ### Generic engineering vocabulary that recurs
 ownership end to end · shipped to production · fast iteration · product judgment · user-focused ·
 pragmatic ("separate cool from useful") · quality, maintainability, security · observability ·
@@ -317,7 +322,7 @@ Use these. Don't extend them with invented numbers or tools.
 | Vivy (digital health): platform engineering; unblocked teams; improved dev infra and knowledge sharing; led end-to-end migration of product features; well liked by colleagues, informal mentor to junior and peer developers. | Enablement/teaching, taking over systems others built, DevEx, seniority |
 | University of Helsinki, doctoral researcher in CS (2023–): containerised full-stack apps on cloud Kubernetes; large-scale data-intensive digital-humanities projects. | Cloud/K8s, data pipelines, research rigour |
 | Education: PhD CS (in progress, Helsinki); MSc ICT Innovation (TU Berlin); MSc Tech HCI & Design (Aalto); BSc Linguistics (Macquarie), exchange in Psychology (Jyväskylä). | Linguistics/NLP grounding, HCI = human-AI interaction, research |
-| Languages: English (native/C2), German; basic Finnish. Based in Helsinki, EU work rights. | Knockouts, consulting roles |
+| Languages: English (native/C2), German; basic Finnish. Based in Helsinki; German citizen (EU), so work rights across the EU. | Knockouts, consulting roles |
 
 Things the candidate has said **no** to (don't imply them): Go, Terraform in production,
 distributed model training, formal team lead/people management, pre-sales, commercial fintech,

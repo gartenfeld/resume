@@ -52,7 +52,7 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | 16:06 | Wonderful | AI Enablement Engineer | ashby | ⚪ Applied Dec 5 | — |
 | 16:07 | Speechify | Software Engineer, AI Data - Helsinki, Finland | greenhouse | ⚪ Applied Dec 5 | — |
 | 16:07 | Modirum Platforms | Technical AI Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
-| 16:07 | Eficode | Lead AI Consultant | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 16:07 | Eficode | Lead AI Consultant | teamtailor | 🔴 Rejected Dec 9 |  Email verification link (confirmed by user). |
 | 16:08 | Nebius | Senior/Staff Site Reliability Engineer (Server Infrastructure) | greenhouse | 🔴 Rejected Dec 10 | — |
 | 16:08 | UpCloud | Marketing Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
 | 16:08 | QOCO Systems | Engineering Manager | teamtailor | 🔴 Rejected Dec 10 |  Email verification link (confirmed by user). |
@@ -86,3 +86,10 @@ Monitor mon_c108f879 (2026-12-06), not applied: Siili Solutions Forward Deployed
 Batch 5 (2026-12-08), not applied: monitor mon_4b33d907e8e64d9e89e5d845 results unreadable over MCP (legacy v1), so candidates came from a search stand-in. Monitor results later pasted by the user: Accenture (Workday, opened for the user to sign in), IBM AI Engineer (Romania, login portal), Stripe FDA Marketing (closed, US), plus Siili and IQM (duplicates). Skipped: Norrin AI Engineer and Witted AI Architect (fluent Finnish required); Multiverse Computing Senior LLM Engineer (Barcelona, training-centred; user chose to skip after the screening questions); ICEYE AI Solutions Engineer (ICEYE skipped by user); Aiven Forward Deployed Engineer, AI (UK-based; applied to Aiven GTM AI Engineer instead); Aiven Senior Software Engineer, Agentic Team (closed). Already applied: Supermetrics, Agileday, Reaktor, Smartly, Siili, QuTwo, Starship.
 
 Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI Solutions Engineer (Workable; dropped by user: buggy form, company outlook; never submitted); SAP Forward Deployed AI Engineer (London); Nordea Associate FDE (graduate level, Nordea skipped); Accenture / Notify (already handled 2026-12-08).
+
+## 2026-12-14
+
+| Time | Company | Role | Platform | Status | Quirks (vs. norm) |
+|---|---|---|---|---|---|
+| 23:06 | Paysend | AI Engineer | teamtailor | ⚪ Applied Dec 14 | Remote EU; Claude Code-centred role; CV retention consent Email confirmation link required (user clicks it).; Employer of record unclear: OK if they hire EU-wide via an EoR in Finland (rule stated after sending) |
+| 23:10 | Pennylane | Senior AI Engineer 🇪🇺 | ashby | ⚪ Applied Dec 14 | Remote Europe (CET±2); motivation, salary and region questions; two self-rating Yes/No; Employing-country list (FR/ES/PT/DE/IT/UK/IE/GR/PL/RO/HR) omits Finland, so a Finnish contract via EoR is unlikely; ask the recruiter (rule stated after sending) |
