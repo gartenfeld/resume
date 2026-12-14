@@ -350,3 +350,30 @@ the user's follow-up.
   answers such questions before the name fields.
 - A regex for "closed" on a raw Teamtailor page matches the privacy-policy text. Look for the posting's own notice.
 
+
+## 15. Batch-6 lessons (monitor check, Workable, 2026-12-14)
+
+- **The v2 monitor `mon_ae1291c83f8745cf` now delivers over MCP** (`get_deliveries` with `reader: "jobapps"`). Use
+  `peek: true` to look, then read without `peek` once the results are handled so the reader advances. The legacy v1
+  monitor still needs `KEENABLE_API_KEY` in the user's shell for `scripts/monitor-results.mjs`.
+- Triage of its first results: Accenture and Notify (the same Accenture posting mirrored), Nordea (graduate level, and
+  Nordea is skipped anyway), SAP FDE (SmartRecruiters; the public API
+  `api.smartrecruiters.com/v1/companies/<co>/postings/<id>` gives the real location: London, so skipped). Applied: M-Files.
+- **Workable** (`apply.workable.com/<co>/j/<id>/apply/`) is now platform `workable` in `apply.mjs` (`fillWorkable`):
+  - Fixed ids `#firstname`, `#lastname`, `#email`, `#input_phone`, `#address`, `#cover_letter`; resume is
+    `input[type=file][data-ui=resume]`. Decline the cookie dialog first (`[data-ui=cookie-consent-decline]`); it blocks clicks.
+  - Typing the phone with its `+49` prefix switches the dial-code picker; the script checks the picker afterwards.
+    The headed live run then reported the phone as EMPTY REQUIRED although the headless dry run filled it, so the
+    phone handling is not reliable yet. Verify it in the visible window before trusting a Workable run.
+  - Address is pre-filled from IP geolocation ("Vantaa, Finland"). Clear it and type "Helsinki, Uusimaa, Finland".
+  - Text questions: `QA_<n>` labelled by `#QA_<n>_label`. Radio questions: `fieldset[role=radiogroup]` with
+    `aria-labelledby` → question label; options are `div[role=radio]` whose text is in the `radio_label_<id>` element
+    named in its `aria-labelledby` (a sibling for long options, a child for YES/NO). Labels also contain hidden
+    "SVGs not supported by this browser." text, so match the `radio_label_` text, never the whole label.
+    Selection is confirmed with `aria-checked="true"`.
+  - Workable forms ask self-rating Yes/No questions (independently built production software? LLM apps in production?).
+    Answers are in `logs/particulars.md`.
+- `JOBAPP_RESUME=<pdf>` makes `apply.mjs` upload a different resume build (e.g. `build/b6/David_Rosson_Resume.pdf`, a
+  copy of the overhauled `src/resume.tex`) without replacing the default `build/David_Rosson_Resume.pdf`.
+- **Log status convention** (user request): `⚪ Applied <date>` (neutral), `🔴 Rejected <date>` (from emails in
+  `build/emails/nos/`), `🟠 Closed <date>` (role withdrawn). `appendLog` writes the ⚪ form.

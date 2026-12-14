@@ -10,7 +10,7 @@ const DRY = args.includes('--dry');
 const HEADLESS = args.includes('--headless');
 const only = args.filter(a => !a.startsWith('--'));
 const L = id => fs.readFileSync(`${BASE}/letters/${id}`, 'utf8');
-const RESUME = `${BASE}/David_Rosson_Resume.pdf`;
+const RESUME = process.env.JOBAPP_RESUME || `${BASE}/David_Rosson_Resume.pdf`; // JOBAPP_RESUME: use another build (e.g. a new resume version)
 const ME = {
   first: 'David', last: 'Rosson', name: 'David Rosson', email: 'david@rosson.au',
   phone: '+49 163 6831885', phoneLocal: '1636831885', country: 'Germany', // phone country
@@ -124,6 +124,9 @@ for (const bf of batchFiles) {
       hear: extra.hear || 'Other', hearDetail: extra.hearDetail || 'Keenable web search (job aggregator listing)', meta };
     else if (j.platform === 'curriculo') JOBS[j.id] = { url: j.apply_url, platform: 'curriculo', generic: true, letterText: letter,
       project: extra.project || ME.github, meta };
+    else if (j.platform === 'workable') JOBS[j.id] = { url: j.apply_url, platform: 'workable', generic: true, letterText: letter,
+      address: extra.address || 'Helsinki', extraText: (extra.text || []).map(([r, v]) => [new RegExp(r, 'i'), v]),
+      picks: (extra.picks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o, 'i')]), meta };
     if (manual && JOBS[j.id]) JOBS[j.id].manual = manual;
     if (extra.locationFallback && JOBS[j.id]) JOBS[j.id].locationFallback = extra.locationFallback;
   }
@@ -499,6 +502,62 @@ async function fillCurriculo(page, job, issues) {
   if (n === 1) await custom.fill(job.project); else issues.push(`expected 1 custom question, found ${n}`);
 }
 
+// Workable (apply.workable.com/<co>/j/<id>/apply/): fixed ids firstname/lastname/email/input_phone/address/cover_letter,
+// resume = input[type=file][data-ui=resume]. Company questions are QA_<n> inputs labelled by #QA_<n>_label; Yes/No and
+// single-choice questions are radio groups (labels "YES"/"NO" or the option text). Address is a geocoding autocomplete
+// that Workable pre-fills from IP geolocation, so it is cleared and re-picked.
+async function fillWorkable(page, job, issues) {
+  await page.locator('[data-ui=cookie-consent-decline]').click({ timeout: 4000 }).catch(() => {});
+  await page.waitForSelector('#firstname', { timeout: 30000 });
+  await page.locator('#firstname').fill(ME.first);
+  await page.locator('#lastname').fill(ME.last);
+  await page.locator('#email').fill(ME.email);
+  const phone = page.locator('#input_phone'); // intl-tel input: typing the + prefix switches the dial-code picker
+  await phone.click(); await phone.fill(''); await phone.pressSequentially(ME.phone, { delay: 40 });
+  const dial = (await page.locator('#input_phone').evaluate(e => { let c = e; for (let i = 0; i < 4 && c; i++) { c = c.parentElement; const b = c?.querySelector('button'); if (b) return b.innerText; } return ''; })).trim();
+  if (!ME.phone.startsWith(dial)) issues.push(`phone dial code shows ${dial}, expected ${ME.phone.split(' ')[0]}`);
+  // Address: a geocoding autocomplete in some sessions, plain text in others; the hint asks for city, region and country.
+  const addr = page.locator('#address');
+  await addr.click(); await addr.fill(''); await addr.pressSequentially(job.address, { delay: 50 });
+  await page.waitForTimeout(1500);
+  const sugg = page.locator('[data-ui=address] ~ * [role=option]:visible, [role=listbox]:visible [role=option]').filter({ hasText: /Helsinki/i }).first();
+  if (await sugg.count()) await sugg.click().catch(() => {});
+  if (!/Helsinki/i.test(await addr.inputValue())) issues.push('address value is ' + (await addr.inputValue()));
+  await page.locator('input[type=file][data-ui=resume]').setInputFiles(RESUME);
+  await page.waitForTimeout(2500); // upload; Workable may also offer to autofill, which we don't use
+  if (job.letterText) await page.locator('#cover_letter').fill(job.letterText);
+  for (const [re, v] of job.extraText || []) {
+    const id = await page.evaluate(([src, flags]) => {
+      const re = new RegExp(src, flags);
+      const l = [...document.querySelectorAll('[id$="_label"]')].find(e => re.test(e.textContent.replace(/\s+/g, ' ').trim()));
+      return l ? l.id.replace(/_label$/, '') : null;
+    }, [re.source, re.flags]);
+    if (!id) { issues.push(`no question ${re}`); continue; }
+    await page.locator(`[id="${id}"]`).fill(v);
+  }
+  // Radio questions: fieldset[role=radiogroup] labelled by the question's label id; options are div[role=radio] with a text span
+  // (labels also carry hidden "SVGs not supported" text, so match the option's own span, not the whole label).
+  for (const [re, o] of job.picks || []) {
+    const ok = await page.evaluate(([src, flags, osrc, oflags]) => {
+      const re = new RegExp(src, flags), ore = new RegExp(osrc, oflags);
+      document.querySelectorAll('[data-wpick]').forEach(e => e.removeAttribute('data-wpick'));
+      for (const g of document.querySelectorAll('fieldset[role=radiogroup]')) {
+        const l = document.getElementById(g.getAttribute('aria-labelledby'));
+        if (!l || !re.test(l.textContent.replace(/\s+/g, ' ').trim())) continue;
+        const txt = r => (r.getAttribute('aria-labelledby') || '').split(' ').filter(i => i.startsWith('radio_label_')).map(i => document.getElementById(i)?.textContent || '').join(' ').trim();
+        const opt = [...g.querySelectorAll('[role=radio]')].find(r => ore.test(txt(r)));
+        if (opt) { opt.setAttribute('data-wpick', '1'); return true; }
+        return false;
+      }
+      return false;
+    }, [re.source, re.flags, o.source, o.flags]);
+    if (!ok) { issues.push(`no option ${o} in group ${re}`); continue; }
+    const el = page.locator('[data-wpick="1"]');
+    await el.click();
+    if ((await el.getAttribute('aria-checked')) !== 'true') issues.push(`option ${o} for ${re} did not register`);
+  }
+}
+
 // Lever: fixed `name=` attributes for core fields; custom "cards" questions are matched by their visible question text.
 async function fillLever(page, job, issues) {
   await page.waitForSelector('input[name=name]', { timeout: 30000 });
@@ -574,7 +633,8 @@ function appendLog(job) {
   const time = d.toLocaleTimeString('en-GB', { timeZone: 'Europe/Helsinki', hour: '2-digit', minute: '2-digit' });
   let txt = fs.readFileSync(LOGFILE, 'utf8');
   if (!txt.includes(`## ${day}`)) txt = txt.trimEnd() + `\n\n## ${day}\n\n| Time | Company | Role | Platform | Status | Quirks (vs. norm) |\n|---|---|---|---|---|---|\n`;
-  const row = `| ${time} | ${meta.company || job.id} | ${meta.title || ''} | ${job.platform} | ✅ Success | ${(meta.quirks || '—').replace(/\|/g, '/')} |`;
+  const status = '⚪ Applied ' + d.toLocaleDateString('en-GB', { timeZone: 'Europe/Helsinki', month: 'short', day: 'numeric' }).replace(/^(\d+) (\w+)$/, '$2 $1'); // e.g. "⚪ Applied Dec 14" (log convention: ⚪ applied, 🔴 rejected, 🟠 role closed)
+  const row = `| ${time} | ${meta.company || job.id} | ${(meta.title || '').replace(/\|/g, '\\|')} | ${job.platform} | ${status} | ${(meta.quirks || '—').replace(/\|/g, '/')} |`;
   // insert after the last table row of today's section
   const lines = txt.split('\n'); const h = lines.findIndex(l => l === `## ${day}`);
   let i = h + 1; while (i < lines.length && !lines[i].startsWith('|')) i++; while (i < lines.length && lines[i].startsWith('|')) i++;
@@ -601,6 +661,7 @@ for (const id of ids) {
     else if (job.platform === 'lever') await fillLever(page, job, issues);
     else if (job.platform === 'aiven') await fillAiven(page, job, issues);
     else if (job.platform === 'curriculo') await fillCurriculo(page, job, issues);
+    else if (job.platform === 'workable') await fillWorkable(page, job, issues);
     else await fillTeamtailor(page, job, issues);
     await page.waitForTimeout(1500);
     const emptyReq = await page.evaluate(() => {

@@ -1,71 +1,71 @@
 # Applications log
 
-Times are local (EET, UTC+2). Only successful submissions are logged. Resume: tailored one-page PDF.
+Times are local (EET, UTC+2). Only successful submissions are logged. Status: ⚪ Applied <date>, 🔴 Rejected <date> (email in `build/emails/nos/`), 🟠 Closed <date> (role withdrawn). Resume: tailored one-page PDF.
 
 ## 2026-12-05
 
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
-| 14:28 | Keenable | Member of Technical Staff, Engineering | Ashby | ✅ Success | GitHub URL required; cover note went in "Additional information" |
-| 14:28 | Wolt | FullStack Engineer – Finland | Greenhouse | ✅ Success | Emailed security code entered by user; "years of TS/React" free-text question |
-| 14:29 | Wolt | Software Engineer III (Backend) – Growth Platform | Greenhouse | ✅ Success | Duplicate company (sent before the one-per-company rule); security code |
-| 14:29 | Wolt | Senior Software Engineer, Backend – Global Marts | Greenhouse | ✅ Success | Duplicate company (sent before the one-per-company rule); security code |
-| 14:31 | Hoxhunt | GTM, AI Engineer | Ashby | ✅ Success | Yes/No buttons (Helsinki office weekly); "something you built with AI" essay |
-| ~14:33 | Swarmia | Senior Software Engineer (AI-native product engineer) | Ashby | ✅ Success | Required "Why Swarmia?" essay; success confirmed by user (script missed "Thanks for applying") |
-| 14:34 | Starship Technologies | Integrations Software Engineer | Teamtailor | ✅ Success | Optional salary left blank; Helsinki office checkbox |
-| 14:34 | Kultakiertue | Senior Software Engineer (New Business) | Teamtailor | ✅ Success | Privacy consent in Finnish; deadline 14.12 |
-| 14:35 | Smartly | Senior Full Stack Engineer (Reach) | Greenhouse | ✅ Success | Required demographics survey (declined); visa question is free text; security code |
-| 14:42 | Sievo | Senior (Lead) Software Engineer | Ashby | ✅ Success | Required agentic-workflow essay, salary (€6,500/mo) and start date (Jan 2027); "Where did you hear" combobox ("Other") |
-| 14:42 | Air Apps | Frontend Web Developer | Ashby | ✅ Success | Remote (Helsinki); start date is a date field; Location combobox |
-| 14:43 | Aimbition (Sevendos) | Senior AI-Native Software Engineer – DevOps & Platform | Teamtailor | ✅ Success | Required "Locations" checkbox group; first attempt rejected and resubmitted; `&` rendered as `&amp;` |
-| 15:11 | NestAI | Senior Full Stack Engineer | Teamtailor | ✅ Success | Email confirmation link required (user confirmed); Locations checkbox (Helsinki); fine-print disclosure from this batch on |
-| 15:13 | Codento | Senior AI Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 15:13 | Linear | Senior / Staff Product Engineer | ashby | ✅ Success | — |
-| 15:13 | Wayflyer | Frontend Software Engineer | ashby | ✅ Success | — |
-| 15:14 | IQM Quantum Computers | Agentic Calibration Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 15:15 | QuTwo | AI Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 15:15 | Railway | Senior Product Engineer, Scalability | ashby | ✅ Success | — |
-| 15:16 | Cohere | Member of Technical Staff, Agentic Environments | ashby | ✅ Success | — |
-| 15:16 | LangChain | Software Engineer, Infrastructure | ashby | ✅ Success | — |
-| ~15:20 | ElevenLabs | Full-Stack Engineer (Frontend Leaning) - Studio | ashby | ✅ Success | Location typeahead (completed by user); several Yes/No screening questions |
-| ~15:20 | Polar | Product Engineering | ashby | ✅ Success | Submit button not found by script; Location + salary €/yr + start date (completed by user) |
-| ~15:20 | Dash0 | Senior Product Engineer (Darkplane, Agentic Platform) | ashby | ✅ Success | Required AI-notetaker recording consent; 3 essay questions (completed by user) |
-| ~15:20 | Mapbox | Software Development Engineer III, Maps API | ashby | ✅ Success | Location typeahead, privacy consent checkbox, legal-name fields (completed by user) |
-| ~15:20 | Ruby Labs | Senior AI Engineer | ashby | ✅ Success | Country/years/English-level selects; monthly salary €6,500 (completed by user) |
-| 15:26 | Restream | Senior Software Engineer - Frontend - AI Clips Team | ashby | ✅ Success | — |
-| 15:26 | Wand AI | Staff Software Engineer, Fullstack/Frontend Focus (Governance) | ashby | ✅ Success | — |
-| 15:26 | RobCo | Senior Full Stack Engineer, Agentic Workflows | ashby | ✅ Success | — |
-| 15:26 | n8n | Senior Product Engineer (TS/NodeJS/Vue) | ashby | ✅ Success | — |
-| 15:27 | Oura | Tech Lead Manager – HealthOS Platform | greenhouse | ✅ Success | Greenhouse; short form (no custom questions) |
-| 16:00 | Agileday | Design Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:01 | Meru Health | Head of Engineering | greenhouse | ✅ Success | Greenhouse; no custom questions |
-| 16:01 | Ashby | Senior Software Engineer, Product Engineering - EU | ashby | ✅ Success | — |
-| 16:01 | Reaktor | Lead Developer | ashby | ✅ Success | — |
-| 16:02 | Supermetrics | Staff Site Reliability Engineer (Staff Platform Engineer) | greenhouse | ✅ Success | — |
-| 16:03 | Cast AI | Senior Software Engineer | AI Agents & Cloud Platform (Cast Pilot team) | greenhouse | ✅ Success | — |
-| 16:04 | AlphaSense | Principal Engineer - Core Cloud Platform | greenhouse | ✅ Success | — |
-| 16:04 | Pacera | Developer Experience Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:04 | Capalo AI | Senior Backend Engineer – Cloud Infrastructure | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:05 | Solita | AI Full-Stack Developer | greenhouse | ✅ Success | — |
-| 16:06 | Mozilla | Staff Software Engineer, Tools & Systems | greenhouse | ✅ Success | — |
-| 16:06 | Siili Solutions | AI Forward Deployed Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:06 | Wonderful | AI Enablement Engineer | ashby | ✅ Success | — |
-| 16:07 | Speechify | Software Engineer, AI Data - Helsinki, Finland | greenhouse | ✅ Success | — |
-| 16:07 | Modirum Platforms | Technical AI Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:07 | Eficode | Lead AI Consultant | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:08 | Nebius | Senior/Staff Site Reliability Engineer (Server Infrastructure) | greenhouse | ✅ Success | — |
-| 16:08 | UpCloud | Marketing Engineer | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:08 | QOCO Systems | Engineering Manager | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:08 | SSH Communications Security | Software Engineer (PrivX) | teamtailor | ✅ Success |  Email verification link (confirmed by user). |
-| 16:32 | Frends | AI Integration Engineer | teamtailor | ✅ Success |  Email confirmation link required (user clicks it). |
-| 16:33 | WhiteTech | (FDE)/ AI Solutions Engineer | greenhouse | ✅ Success | — |
-| 16:34 | Mastra | AI Engineer | ashby | ✅ Success | — |
-| 16:39 | Etlia | Lead AI Engineer / Etlia | teamtailor | ✅ Success | Via recruiting agency Ilmiö |
-| 16:39 | Futurice | Data & AI Principal (Technical) | teamtailor | ✅ Success | — |
-| 16:40 | Brillian | AI Engineer (ongoing) | teamtailor | ✅ Success | — |
-| ~14:33 | Aurora Live | AI Driven Full Stack Developer | teamtailor | ✅ Success | Script misread a transient 'Required' hint as a validation error; the page then said already applied |
-| ~14:40 | Truvio | AI Engineer | teamtailor | ✅ Success | Locations radio has no Helsinki (picked Stockholm); required salary (EUR); false "Required" alarm, user confirmed it went through |
-| ~14:40 | N.Rich | Senior Software Engineer (Backend, AI) | teamtailor | ✅ Success | 'Your AI setup' free-text question; false "Required" alarm, user confirmed it went through |
+| 14:28 | Keenable | Member of Technical Staff, Engineering | Ashby | ⚪ Applied Dec 5 | GitHub URL required; cover note went in "Additional information" |
+| 14:28 | Wolt | FullStack Engineer – Finland | Greenhouse | ⚪ Applied Dec 5 | Emailed security code entered by user; "years of TS/React" free-text question |
+| 14:29 | Wolt | Software Engineer III (Backend) – Growth Platform | Greenhouse | ⚪ Applied Dec 5 | Duplicate company (sent before the one-per-company rule); security code |
+| 14:29 | Wolt | Senior Software Engineer, Backend – Global Marts | Greenhouse | 🔴 Rejected Dec 8 | Duplicate company (sent before the one-per-company rule); security code |
+| 14:31 | Hoxhunt | GTM, AI Engineer | Ashby | ⚪ Applied Dec 5 | Yes/No buttons (Helsinki office weekly); "something you built with AI" essay |
+| ~14:33 | Swarmia | Senior Software Engineer (AI-native product engineer) | Ashby | 🔴 Rejected Dec 7 | Required "Why Swarmia?" essay; success confirmed by user (script missed "Thanks for applying") |
+| 14:34 | Starship Technologies | Integrations Software Engineer | Teamtailor | ⚪ Applied Dec 5 | Optional salary left blank; Helsinki office checkbox |
+| 14:34 | Kultakiertue | Senior Software Engineer (New Business) | Teamtailor | 🔴 Rejected Dec 14 | Privacy consent in Finnish; deadline 14.12 |
+| 14:35 | Smartly | Senior Full Stack Engineer (Reach) | Greenhouse | ⚪ Applied Dec 5 | Required demographics survey (declined); visa question is free text; security code |
+| 14:42 | Sievo | Senior (Lead) Software Engineer | Ashby | ⚪ Applied Dec 5 | Required agentic-workflow essay, salary (€6,500/mo) and start date (Jan 2027); "Where did you hear" combobox ("Other") |
+| 14:42 | Air Apps | Frontend Web Developer | Ashby | ⚪ Applied Dec 5 | Remote (Helsinki); start date is a date field; Location combobox |
+| 14:43 | Aimbition (Sevendos) | Senior AI-Native Software Engineer – DevOps & Platform | Teamtailor | ⚪ Applied Dec 5 | Required "Locations" checkbox group; first attempt rejected and resubmitted; `&` rendered as `&amp;` |
+| 15:11 | NestAI | Senior Full Stack Engineer | Teamtailor | 🔴 Rejected Dec 11 | Email confirmation link required (user confirmed); Locations checkbox (Helsinki); fine-print disclosure from this batch on |
+| 15:13 | Codento | Senior AI Engineer | teamtailor | 🔴 Rejected Dec 7 |  Email verification link (confirmed by user). |
+| 15:13 | Linear | Senior / Staff Product Engineer | ashby | ⚪ Applied Dec 5 | — |
+| 15:13 | Wayflyer | Frontend Software Engineer | ashby | 🔴 Rejected Dec 8 | — |
+| 15:14 | IQM Quantum Computers | Agentic Calibration Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 15:15 | QuTwo | AI Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 15:15 | Railway | Senior Product Engineer, Scalability | ashby | ⚪ Applied Dec 5 | — |
+| 15:16 | Cohere | Member of Technical Staff, Agentic Environments | ashby | ⚪ Applied Dec 5 | — |
+| 15:16 | LangChain | Software Engineer, Infrastructure | ashby | ⚪ Applied Dec 5 | — |
+| ~15:20 | ElevenLabs | Full-Stack Engineer (Frontend Leaning) - Studio | ashby | 🔴 Rejected Dec 8 | Location typeahead (completed by user); several Yes/No screening questions |
+| ~15:20 | Polar | Product Engineering | ashby | ⚪ Applied Dec 5 | Submit button not found by script; Location + salary €/yr + start date (completed by user) |
+| ~15:20 | Dash0 | Senior Product Engineer (Darkplane, Agentic Platform) | ashby | 🔴 Rejected Dec 7 | Required AI-notetaker recording consent; 3 essay questions (completed by user) |
+| ~15:20 | Mapbox | Software Development Engineer III, Maps API | ashby | ⚪ Applied Dec 5 | Location typeahead, privacy consent checkbox, legal-name fields (completed by user) |
+| ~15:20 | Ruby Labs | Senior AI Engineer | ashby | 🔴 Rejected Dec 8 | Country/years/English-level selects; monthly salary €6,500 (completed by user) |
+| 15:26 | Restream | Senior Software Engineer - Frontend - AI Clips Team | ashby | 🔴 Rejected Dec 11 | — |
+| 15:26 | Wand AI | Staff Software Engineer, Fullstack/Frontend Focus (Governance) | ashby | ⚪ Applied Dec 5 | — |
+| 15:26 | RobCo | Senior Full Stack Engineer, Agentic Workflows | ashby | 🟠 Closed Dec 9 (role closed, not a rejection) | — |
+| 15:26 | n8n | Senior Product Engineer (TS/NodeJS/Vue) | ashby | 🔴 Rejected Dec 8 | — |
+| 15:27 | Oura | Tech Lead Manager – HealthOS Platform | greenhouse | ⚪ Applied Dec 5 | Greenhouse; short form (no custom questions) |
+| 16:00 | Agileday | Design Engineer | teamtailor | 🔴 Rejected Dec 14 |  Email verification link (confirmed by user). |
+| 16:01 | Meru Health | Head of Engineering | greenhouse | ⚪ Applied Dec 5 | Greenhouse; no custom questions |
+| 16:01 | Ashby | Senior Software Engineer, Product Engineering - EU | ashby | 🔴 Rejected Dec 8 | — |
+| 16:01 | Reaktor | Lead Developer | ashby | 🔴 Rejected Dec 8 | — |
+| 16:02 | Supermetrics | Staff Site Reliability Engineer (Staff Platform Engineer) | greenhouse | 🔴 Rejected Dec 9 | — |
+| 16:03 | Cast AI | Senior Software Engineer \| AI Agents & Cloud Platform (Cast Pilot team) | greenhouse | 🔴 Rejected Dec 10 | — |
+| 16:04 | AlphaSense | Principal Engineer - Core Cloud Platform | greenhouse | ⚪ Applied Dec 5 | — |
+| 16:04 | Pacera | Developer Experience Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 16:04 | Capalo AI | Senior Backend Engineer – Cloud Infrastructure | teamtailor | 🔴 Rejected Dec 14 |  Email verification link (confirmed by user). |
+| 16:05 | Solita | AI Full-Stack Developer | greenhouse | 🔴 Rejected Dec 7 | — |
+| 16:06 | Mozilla | Staff Software Engineer, Tools & Systems | greenhouse | 🔴 Rejected Dec 8 | — |
+| 16:06 | Siili Solutions | AI Forward Deployed Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 16:06 | Wonderful | AI Enablement Engineer | ashby | ⚪ Applied Dec 5 | — |
+| 16:07 | Speechify | Software Engineer, AI Data - Helsinki, Finland | greenhouse | ⚪ Applied Dec 5 | — |
+| 16:07 | Modirum Platforms | Technical AI Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 16:07 | Eficode | Lead AI Consultant | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 16:08 | Nebius | Senior/Staff Site Reliability Engineer (Server Infrastructure) | greenhouse | 🔴 Rejected Dec 10 | — |
+| 16:08 | UpCloud | Marketing Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 16:08 | QOCO Systems | Engineering Manager | teamtailor | 🔴 Rejected Dec 10 |  Email verification link (confirmed by user). |
+| 16:08 | SSH Communications Security | Software Engineer (PrivX) | teamtailor | 🔴 Rejected Dec 14 |  Email verification link (confirmed by user). |
+| 16:32 | Frends | AI Integration Engineer | teamtailor | 🔴 Rejected Dec 9 |  Email confirmation link required (user clicks it). |
+| 16:33 | WhiteTech | (FDE)/ AI Solutions Engineer | greenhouse | 🔴 Rejected Dec 6 | — |
+| 16:34 | Mastra | AI Engineer | ashby | 🔴 Rejected Dec 8 | — |
+| 16:39 | Etlia | Lead AI Engineer / Etlia | teamtailor | 🔴 Rejected Dec 11 | Via recruiting agency Ilmiö |
+| 16:39 | Futurice | Data & AI Principal (Technical) | teamtailor | 🔴 Rejected Dec 8 | — |
+| 16:40 | Brillian | AI Engineer (ongoing) | teamtailor | 🔴 Rejected Dec 8 | — |
+| ~14:33 | Aurora Live | AI Driven Full Stack Developer | teamtailor | ⚪ Applied Dec 5 | Script misread a transient 'Required' hint as a validation error; the page then said already applied |
+| ~14:40 | Truvio | AI Engineer | teamtailor | ⚪ Applied Dec 5 | Locations radio has no Helsinki (picked Stockholm); required salary (EUR); false "Required" alarm, user confirmed it went through |
+| ~14:40 | N.Rich | Senior Software Engineer (Backend, AI) | teamtailor | 🔴 Rejected Dec 11 | 'Your AI setup' free-text question; false "Required" alarm, user confirmed it went through |
 
 Not submitted: Wolt Senior Software Engineer (stopped, one per company); ICEYE (skipped by user, SUPO citizenship/permanent-residency questions); Nordea and OP (skipped by user, SuccessFactors account needed). Batch 2: The Upright Project (Lever, hCaptcha verification error, discarded by user); Netlight (graduation-year question not answerable from the resume); Supabase, Trust Wallet, Siena, Checkly (personal questions the resume can't answer).
 
@@ -79,8 +79,10 @@ Monitor mon_c108f879 (2026-12-06), not applied: Siili Solutions Forward Deployed
 
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
-| 17:51 | Sofigate | AI Agent Engineer | teamtailor | ✅ Success | Gating question 'valid work permit in Finland?' enables the form; email verification link (confirmed by user). |
-| 17:51 | Aiven | GTM AI Engineer | aiven | ✅ Success | Aiven's own careers app (careers.aiven.io); cover letter as PDF; script missed the success page, user confirmed. |
-| 18:05 | VAELLA | Senior AI Engineer, Vision AI | curriculo | ✅ Success | Curriculo form; weak fit (computer vision), applied at user's request; letter states the gap |
+| 17:51 | Sofigate | AI Agent Engineer | teamtailor | ⚪ Applied Dec 8 | Gating question 'valid work permit in Finland?' enables the form; email verification link (confirmed by user). |
+| 17:51 | Aiven | GTM AI Engineer | aiven | 🔴 Rejected Dec 11 | Aiven's own careers app (careers.aiven.io); cover letter as PDF; script missed the success page, user confirmed. |
+| 18:05 | VAELLA | Senior AI Engineer, Vision AI | curriculo | ⚪ Applied Dec 8 | Curriculo form; weak fit (computer vision), applied at user's request; letter states the gap |
 
 Batch 5 (2026-12-08), not applied: monitor mon_4b33d907e8e64d9e89e5d845 results unreadable over MCP (legacy v1), so candidates came from a search stand-in. Monitor results later pasted by the user: Accenture (Workday, opened for the user to sign in), IBM AI Engineer (Romania, login portal), Stripe FDA Marketing (closed, US), plus Siili and IQM (duplicates). Skipped: Norrin AI Engineer and Witted AI Architect (fluent Finnish required); Multiverse Computing Senior LLM Engineer (Barcelona, training-centred; user chose to skip after the screening questions); ICEYE AI Solutions Engineer (ICEYE skipped by user); Aiven Forward Deployed Engineer, AI (UK-based; applied to Aiven GTM AI Engineer instead); Aiven Senior Software Engineer, Agentic Team (closed). Already applied: Supermetrics, Agileday, Reaktor, Smartly, Siili, QuTwo, Starship.
+
+Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI Solutions Engineer (Workable; dropped by user: buggy form, company outlook; never submitted); SAP Forward Deployed AI Engineer (London); Nordea Associate FDE (graduate level, Nordea skipped); Accenture / Notify (already handled 2026-12-08).

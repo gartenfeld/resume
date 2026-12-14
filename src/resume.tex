@@ -1,3 +1,7 @@
+% Resume: David Rosson, targeted at AI Engineer / AI FDE roles.
+% Copy guide for agents: style/BUZZMELD.md. Facts: content/*.md, logs/particulars.md.
+% Layout: one A4 page, single column (ATS-safe, F-pattern scan). Role lines are bold
+% with right-aligned dates in the same place on every entry. Target title under the name.
 \documentclass[a4paper,10pt]{article}
 
 \usepackage{fontspec}
@@ -7,167 +11,167 @@
   BoldItalicFont = Arial Bold Italic,
 ]
 
-\usepackage[
-  a4paper,
-  top=1.75cm,
-  bottom=1.5cm,
-  left=2cm,
-  right=2cm,
-]{geometry}
+\usepackage[a4paper, top=1.15cm, bottom=1.0cm, left=1.55cm, right=1.55cm]{geometry}
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
+\usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
-\setlength{\lineskip}{0pt}
 \pagestyle{empty}
 
-\definecolor{sectiongray}{HTML}{888888}
-\definecolor{metagray}{HTML}{888888}
-\definecolor{jobtitlegray}{HTML}{666666}
-\definecolor{contactgray}{HTML}{666666}
+% ---------- Colours ----------
+\definecolor{accent}{HTML}{1F4E79}   % headings, headline
+\definecolor{ink}{HTML}{1A1A1A}      % body
+\definecolor{muted}{HTML}{5F5F5F}    % dates, descriptors, contact
+\definecolor{rulegray}{HTML}{C8C8C8}
+\color{ink}
 
-\newcommand{\bodytext}{\fontsize{10}{13}\selectfont}
-\newcommand{\keywordtext}{\fontsize{10}{13}\selectfont}
-\newcommand{\experiencetext}{\fontsize{10}{14}\selectfont}
-\newcommand{\sectiontrack}{\addfontfeature{LetterSpace=2.5}}
-\newcommand{\entryindent}{0.875em}
-\newcommand{\entrybodyindent}{1.75em}
+% ---------- Type scale ----------
+\newcommand{\bodysize}{\fontsize{9.6}{12.0}\selectfont}
+\newcommand{\smallsize}{\fontsize{8.8}{11}\selectfont}
+\newcommand{\sectiontrack}{\addfontfeature{LetterSpace=8}}
 
-\newlength{\sectionpreskip}
-\newlength{\sectionpostskip}
-\setlength{\sectionpreskip}{1.75em}
-\setlength{\sectionpostskip}{0.55em}
-
+% ---------- Section headings: small caps-style label with a hairline rule ----------
 \titleformat{\section}
-  {\fontsize{12}{14}\selectfont\bfseries\color{sectiongray}\sectiontrack}
-  {}
-  {0em}
-  {}
-\titlespacing*{\section}{0pt}{\sectionpreskip}{\sectionpostskip}
+  {\fontsize{10}{12}\selectfont\bfseries\color{accent}\sectiontrack}
+  {}{0em}{}[{\color{rulegray}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{0.85em}{0.35em}
+
+% ---------- Lists ----------
+\setlist[itemize]{
+  leftmargin=1.05em, labelsep=0.45em, label={\color{accent}\textbullet},
+  nosep, topsep=0.15em, itemsep=0.14em, parsep=0pt,
+}
 
 \hypersetup{
   pdfauthor={David Rosson},
-  pdftitle={David Rosson -- Resume}
+  pdftitle={David Rosson -- AI Engineer -- Resume},
+  pdfkeywords={AI Engineer, LLM, agents, RAG, evals, Python, TypeScript},
 }
 
-\newcommand{\contactline}[2]{%
-  {\fontsize{9}{11.5}\selectfont\color{contactgray}\href{#1}{#2}}%
+% ---------- Entries ----------
+% \role{Company}{descriptor}{dates}{title}
+\newcommand{\role}[4]{%
+  \par\vspace{0.5em}%
+  \noindent{\bfseries #1}\ \ {\color{muted}\smallsize #2}\hfill{\color{muted}\smallsize #3}\par
+  \vspace{0.05em}%
+  \noindent{\itshape #4}\par
 }
-
-\newif\iffirstexperience
-
-\newcommand{\experienceentry}[3]{%
-  \iffirstexperience
-    \global\firstexperiencefalse
-  \else
-    \par\vspace{1.15em}%
-  \fi
-  \begingroup\leftskip=\entryindent\relax
-  \noindent\textbf{#1}~---~\textit{\color{jobtitlegray}#2}\par
-  \endgroup
-  \vspace{0.35em}%
-  \begingroup
-  \experiencetext
-  \noindent\hspace{\entrybodyindent}%
-  \parbox[t]{\dimexpr\textwidth-\entrybodyindent\relax}{%
-    #3%
-  }%
-  \endgroup
+% \skillrow{Label}{items}
+\newcommand{\skillrow}[2]{%
+  \noindent\hangindent=8.2em\hangafter=1\makebox[8.2em][l]{\bfseries #1}#2\par\vspace{0.16em}%
 }
-
-\newcommand{\educationentry}[2]{%
-  \par\vspace{0.55em}%
-  \begingroup\leftskip=\entryindent\relax
-  \noindent\textbf{#1}~---~{\color{metagray}#2}\par
-  \endgroup
-}
+% \degree{Institution}{Degree}: used inside the two-column education table
+\newcommand{\degree}[2]{{\bfseries #1}\newline{\color{muted}#2}}
+\newcommand{\sep}{\ \ {\color{rulegray}|}\ \ }
 
 \begin{document}
-\bodytext
+\bodysize
 
+% =====================================================================
+% Header
+% =====================================================================
 \noindent
-\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r@{}}
-  \begin{tabular}[c]{@{}l@{}}
-    \contactline{https://linkedin.com/in/gartenfeld}{linkedin.com/in/gartenfeld} \\[0.25em]
-    \contactline{https://suomesta.substack.com}{suomesta.substack.com}
-  \end{tabular}
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+  {\fontsize{22}{25}\selectfont\bfseries David Rosson}
   &
-  {\fontsize{15}{18}\selectfont\bfseries David Rosson}
+  {\smallsize\color{muted}Helsinki, Finland\ \ ·\ \ EU work rights} \\[0.3em]
+  {\fontsize{11.5}{14}\selectfont\color{accent}\bfseries AI Engineer\ \ {\mdseries·\ \ LLM Agents, RAG \& Evals\ \ ·\ \ Python / TypeScript}}
   &
-  \begin{tabular}[c]{@{}r@{}}
-    {\fontsize{9}{11.5}\selectfont\color{contactgray}+49\,163\,683\,1885} \\[0.25em]
-    \contactline{mailto:david@rosson.au}{david@rosson.au}
-  \end{tabular}
-\end{tabular*}
+  {\smallsize\color{muted}English (native)\ \ ·\ \ German\ \ ·\ \ Finnish (basic)}
+\end{tabularx}
 
-\vspace{1.7em}
+\vspace{0.35em}
+{\smallsize\color{muted}%
+\href{mailto:david@rosson.au}{david@rosson.au}\sep
++49\,163\,683\,1885\sep
+\href{https://github.com/gartenfeld}{github.com/gartenfeld}\sep
+\href{https://linkedin.com/in/gartenfeld}{linkedin.com/in/gartenfeld}\sep
+\href{https://suomesta.substack.com}{suomesta.substack.com}\par}
 
-\section{Keywords}
+% =====================================================================
+\section{SUMMARY}
+% =====================================================================
+AI engineer with 10+ years of shipping production software, from enterprise data platforms at Cloudera
+to conversational AI at Ultimate (acquired by Zendesk) as one of its first engineers. I build LLM agents
+end to end in Python and TypeScript: start from how the work is actually done, keep hard limits in code,
+verify output before it acts, and stay with it after launch. Doctoral researcher in CS, University of Helsinki.
 
-\begingroup\keywordtext
-\noindent
-JavaScript, TypeScript, Python, Natural Language Processing, LLMs, Agentic Engineering, React, Next.js, HTML\,5, CSS\,3, Styled Components, Tailwind CSS, Headless UI, D3, Recharts, Node.js, Express, REST, GraphQL, API Integration, Microservices,\allowbreak Distributed Systems, Data Engineering, PostgreSQL, NoSQL, Docker, Kubernetes, Cloud Computing, CI/CD, Build Automation, Git, Bash scripting, High-Performance Computing, Jest, End-to-End Testing, Web scraping, Agile, Scrum, Kanban.
-\endgroup
+% =====================================================================
+\section{SKILLS}
+% =====================================================================
+\skillrow{AI \& LLM}{Agents and context engineering (tool calling, structured outputs, state), RAG with embeddings and vector databases, evals and regression checks, human-in-the-loop gates, MCP, NLP}
+\skillrow{AI-native dev}{Claude Code daily: brief the agent, verify its work, own what ships; agent skills, Playwright, git guardrails}
+\skillrow{Languages}{Python, TypeScript, JavaScript, SQL, Bash}
+\skillrow{Product \& UI}{React, Next.js, Node.js, REST, GraphQL, D3 and data visualisation, design systems, Tailwind CSS}
+\skillrow{Platform}{Docker, Kubernetes, cloud deployment, CI/CD, PostgreSQL, NoSQL, Git, Jest, end-to-end testing}
 
-\section{Summary}
+% =====================================================================
+\section{EXPERIENCE}
+% =====================================================================
+\vspace{-0.5em}
 
-\begin{itemize}[
-  leftmargin=1.75em,
-  label=+,
-  labelsep=0.35em,
-  nosep,
-  topsep=0pt,
-  parsep=0pt,
-  itemsep=0.55em
-]
-  \item Doctoral researcher building full-stack, cloud-native software for large-scale, data-intensive projects.
-  \item Experienced across the engineering of large-scale enterprise products, from UI to infrastructure.
-  \item Familiar with architecture considerations for scalability, security, and robustness in complex systems.
-  \item Emphasis on tooling, automation, workflow, quality through tests, maintainability, and iteration cycles.
-  \item Strong proponent of rapid prototyping and evidence-driven design focused on real-world user experience.
+\role{University of Helsinki}{Computer Science, digital-humanities research}{2023 – present}{Doctoral Researcher}
+\begin{itemize}
+  \item Build containerised data and language-processing pipelines over large text corpora on cloud Kubernetes
+  \item Apply LLMs and retrieval over embeddings (vector and graph databases) to search and structure collections
+  \item Run research code like production: reproducible containers, automated builds and tests, operable docs
 \end{itemize}
 
-\section{Experience}
-\firstexperiencetrue
+\role{Vivy GmbH}{Digital-health app, Berlin}{2022 – 2023}{Senior Frontend Engineer – Platform Engineering}
+\begin{itemize}
+  \item Unblocked product teams on their hardest technical problems; improved the shared dev infrastructure
+  \item Took over features built by other teams and led their migration end to end, from requirements to rollout
+  \item Informal mentor to junior and peer developers; ran knowledge sharing and wrote docs so teams self-serve
+\end{itemize}
 
-\experienceentry{University of Helsinki}{Doctoral Researcher (2023 -)}{%
-  Developed containerised full-stack applications deployed on cloud Kubernetes infrastructure\\[0.2em]
-  Implemented software for large-scale, data-intensive projects in digital humanities
-}
+\role{ResearchGate GmbH}{Professional network for scientists, Berlin}{2021}{Senior Software Engineer – Design Systems Engineering}
+\begin{itemize}
+  \item Brought systems thinking to design: turned the visual language into shared tokens, components and rules
+  \item Partnered with Design leadership and Frontend Core to run the design system as an internal platform
+\end{itemize}
 
-\experienceentry{Vivy GmbH}{Senior Frontend Engineer - Platform Engineering (2022 - 2023)}{%
-  Resolved technical blockers for teams; improved dev infrastructure and knowledge sharing\\[0.2em]
-  Oversaw end-to-end migration of product features and managed engineering requirements
-}
+\role{Ultimate.ai GmbH}{Conversational AI for customer service, acquired by Zendesk}{2019 – 2021}{Frontend Engineer – Automation UI and Business Insight}
+\begin{itemize}
+  \item One of the first engineering hires; built much of the product UI of a pre-ChatGPT NLP chatbot platform
+  \item Designed bot-training tools around how customer teams actually worked: review conversations, curate intents
+  \item Shipped dashboards turning bot performance into automation and ROI visuals; sales demoed them to win deals
+  \item Sole frontend engineer per project, iterating with PMs on live customer cases; praised by Customer Success
+\end{itemize}
 
-\experienceentry{ResearchGate GmbH}{Senior Software Engineer - Design Systems Engineering (2021)}{%
-  Collaborated with Design leadership and the Frontend Core team to modernise the design system\\[0.2em]
-  Empowered product designers and engineers to experiment and develop at scale
-}
+\role{Cloudera, Inc.}{Enterprise data and machine-learning platform}{2015 – 2017}{Software Engineer – UI and Data Visualisation}
+\begin{itemize}
+  \item Launched UIs for new cloud products that PM and sales loved: fast, easy, value on first use; promoted quickly
+  \item Made distributed-computing admin tools usable, with clear visualisations of complex cluster state
+  \item Built data-bound UI components reused across products; modernised build automation in a legacy codebase
+\end{itemize}
 
-\experienceentry{Ultimate.ai GmbH}{Frontend Engineer - Automation UI and Business Insight (2019 - 2021)}{%
-  Delivered major features with significant business impact as sole FE engineer on each project\\[0.2em]
-  Coordinated with product owners, designers and tech teams to deliver novel product features\\[0.2em]
-  Experimented with visualisation and product features to rapidly respond to customer business cases\\[0.2em]
-  Promoted a culture of maintainable, reusable code and modernised scalable development practices
-}
+% =====================================================================
+\section{SELECTED PROJECT}
+% =====================================================================
+\vspace{-0.5em}
 
-\experienceentry{Cloudera, Inc.}{Software Engineer - UI and Data Visualisation (2015-2017)}{%
-  Improved build automation and dependency management in the legacy codebase\\[0.2em]
-  Implemented modular UI components with data bindings that are reusable across products\\[0.2em]
-  Evangelised frontend technologies and practices to encourage code sharing across teams\\[0.2em]
-  Improved usability of specialised admin tools in the distributed computing ecosystem
-}
+\role{Agentic job-application pipeline}{Claude Code, Playwright, web-search API, LaTeX}{2026}{Personal tool, used for 60+ real applications}
+\begin{itemize}
+  \item Agent finds roles via search, verifies them on ATS boards, tailors this resume and fills forms in a real browser
+  \item Limits enforced in code, not the prompt: personal answers never guessed, one application per company, stop flag
+  \item Verified before acting: headless dry run of every form, screenshot review, success confirmed after submit
+  \item Ran it after launch: reviewed each run and turned failures (missed confirmations, false alarms) into fixes
+\end{itemize}
 
-\section{Education}
-
-\educationentry{University of Helsinki}{Doctor of Philosophy (in progress), Computer Science}
-\educationentry{Technische Universität Berlin}{Master of Science, ICT Innovation, Fakultät IV Informatik}
-\educationentry{Aalto University}{Master of Science (Technology), Human-Computer Interaction and Design}
-\educationentry{Macquarie University}{Bachelor of Science (Linguistics); Exchange: Uni.\ Jyväskylä (Psychology)}
+% =====================================================================
+\section{EDUCATION}
+% =====================================================================
+\noindent
+\begin{tabularx}{\textwidth}{@{}X X@{}}
+  \degree{University of Helsinki}{PhD (in progress), Computer Science} &
+  \degree{Technische Universität Berlin}{MSc, ICT Innovation (Computer Science faculty)} \\[0.45em]
+  \degree{Aalto University}{MSc (Tech.), Human-Computer Interaction and Design} &
+  \degree{Macquarie University}{BSc, Linguistics; exchange in Psychology, Jyväskylä}
+\end{tabularx}
 
 \end{document}

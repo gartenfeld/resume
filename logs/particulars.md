@@ -39,7 +39,11 @@ ask only about new kinds of questions, and add the answer here.
 | Contract type | Direct employment | — |
 | Random answers to personal questions | User allowed it (batch 3), but the agent asks instead for factual claims and only picks freely for preferences | — |
 | Retrieval with embeddings + vector/graph DB | Yes, hands-on | Truvio |
-| LLM apps in production | Personal/internal only (answer No to strict "production" Yes/No) | StackBlitz, Etlia, WhiteTech |
+| LLM apps in production | Personal/internal only (answer No to strict "production" Yes/No) | StackBlitz, Etlia, WhiteTech; rule reconfirmed for M-Files ("production or business environment") |
+| Independently designed, built, deployed and supported production software | Yes | M-Files |
+| Best description of hands-on engineering experience | "Independently designed, built, deployed, and maintained production software" (not just team contributor) | M-Files |
+| Street address field | City only: Helsinki, Uusimaa, Finland | M-Files (Workable) |
+| Annual salary (free text) | EUR 78,000 per year (= €6,500/month) | M-Files |
 | US-hours availability (e.g. 17:00–20:00 Helsinki) | No; skip such roles | StackBlitz skipped |
 | Working-time split (coding / architecture / management) | 80 / 20 / 0 | WhiteTech |
 | Commercial fintech experience | No | — |
