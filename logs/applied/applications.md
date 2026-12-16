@@ -10,19 +10,19 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | 14:28 | Wolt | FullStack Engineer – Finland | Greenhouse | ⚪ Applied Dec 5 | Emailed security code entered by user; "years of TS/React" free-text question |
 | 14:29 | Wolt | Software Engineer III (Backend) – Growth Platform | Greenhouse | ⚪ Applied Dec 5 | Duplicate company (sent before the one-per-company rule); security code |
 | 14:29 | Wolt | Senior Software Engineer, Backend – Global Marts | Greenhouse | 🔴 Rejected Dec 8 | Duplicate company (sent before the one-per-company rule); security code |
-| 14:31 | Hoxhunt | GTM, AI Engineer | Ashby | ⚪ Applied Dec 5 | Yes/No buttons (Helsinki office weekly); "something you built with AI" essay |
+| 14:31 | Hoxhunt | GTM, AI Engineer | Ashby | 🔴 Rejected Dec 15 | Yes/No buttons (Helsinki office weekly); "something you built with AI" essay |
 | ~14:33 | Swarmia | Senior Software Engineer (AI-native product engineer) | Ashby | 🔴 Rejected Dec 7 | Required "Why Swarmia?" essay; success confirmed by user (script missed "Thanks for applying") |
 | 14:34 | Starship Technologies | Integrations Software Engineer | Teamtailor | ⚪ Applied Dec 5 | Optional salary left blank; Helsinki office checkbox |
 | 14:34 | Kultakiertue | Senior Software Engineer (New Business) | Teamtailor | 🔴 Rejected Dec 14 | Privacy consent in Finnish; deadline 14.12 |
 | 14:35 | Smartly | Senior Full Stack Engineer (Reach) | Greenhouse | ⚪ Applied Dec 5 | Required demographics survey (declined); visa question is free text; security code |
 | 14:42 | Sievo | Senior (Lead) Software Engineer | Ashby | ⚪ Applied Dec 5 | Required agentic-workflow essay, salary (€6,500/mo) and start date (Jan 2027); "Where did you hear" combobox ("Other") |
 | 14:42 | Air Apps | Frontend Web Developer | Ashby | ⚪ Applied Dec 5 | Remote (Helsinki); start date is a date field; Location combobox |
-| 14:43 | Aimbition (Sevendos) | Senior AI-Native Software Engineer – DevOps & Platform | Teamtailor | ⚪ Applied Dec 5 | Required "Locations" checkbox group; first attempt rejected and resubmitted; `&` rendered as `&amp;` |
+| 14:43 | Aimbition (Sevendos) | Senior AI-Native Software Engineer – DevOps & Platform | Teamtailor | 🔴 Rejected Dec 15 | Required "Locations" checkbox group; first attempt rejected and resubmitted; `&` rendered as `&amp;` |
 | 15:11 | NestAI | Senior Full Stack Engineer | Teamtailor | 🔴 Rejected Dec 11 | Email confirmation link required (user confirmed); Locations checkbox (Helsinki); fine-print disclosure from this batch on |
 | 15:13 | Codento | Senior AI Engineer | teamtailor | 🔴 Rejected Dec 7 |  Email verification link (confirmed by user). |
 | 15:13 | Linear | Senior / Staff Product Engineer | ashby | ⚪ Applied Dec 5 | — |
 | 15:13 | Wayflyer | Frontend Software Engineer | ashby | 🔴 Rejected Dec 8 | — |
-| 15:14 | IQM Quantum Computers | Agentic Calibration Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 15:14 | IQM Quantum Computers | Agentic Calibration Engineer | teamtailor | 🔴 Rejected Dec 15 |  Email verification link (confirmed by user). |
 | 15:15 | QuTwo | AI Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
 | 15:15 | Railway | Senior Product Engineer, Scalability | ashby | ⚪ Applied Dec 5 | — |
 | 15:16 | Cohere | Member of Technical Staff, Agentic Environments | ashby | ⚪ Applied Dec 5 | — |
