@@ -7,7 +7,7 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
 | 14:28 | Keenable | Member of Technical Staff, Engineering | Ashby | ⚪ Applied Dec 5 | GitHub URL required; cover note went in "Additional information" |
-| 14:28 | Wolt | FullStack Engineer – Finland | Greenhouse | ⚪ Applied Dec 5 | Emailed security code entered by user; "years of TS/React" free-text question |
+| 14:28 | Wolt | FullStack Engineer – Finland | Greenhouse | 🔴 Rejected Dec 17 | Emailed security code entered by user; "years of TS/React" free-text question |
 | 14:29 | Wolt | Software Engineer III (Backend) – Growth Platform | Greenhouse | ⚪ Applied Dec 5 | Duplicate company (sent before the one-per-company rule); security code |
 | 14:29 | Wolt | Senior Software Engineer, Backend – Global Marts | Greenhouse | 🔴 Rejected Dec 8 | Duplicate company (sent before the one-per-company rule); security code |
 | 14:31 | Hoxhunt | GTM, AI Engineer | Ashby | 🔴 Rejected Dec 15 | Yes/No buttons (Helsinki office weekly); "something you built with AI" essay |
