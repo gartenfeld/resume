@@ -11,7 +11,8 @@ const HEADLESS = args.includes('--headless');
 const KEEP_OPEN = args.includes('--keep-open');
 const only = args.filter(a => !a.startsWith('--'));
 const L = id => fs.readFileSync(`${BASE}/letters/${id}`, 'utf8');
-const RESUME = process.env.JOBAPP_RESUME || `${BASE}/David_Rosson_Resume.pdf`; // JOBAPP_RESUME: use another build (e.g. a new resume version)
+const RESUME = new URL('../David_Rosson_Resume.pdf', import.meta.url).pathname;
+if (!fs.existsSync(RESUME)) throw new Error(`Resume PDF not found: ${RESUME}`);
 const ME = {
   first: 'David', last: 'Rosson', name: 'David Rosson', email: 'david@rosson.au',
   phone: '+49 163 6831885', phoneLocal: '1636831885', country: 'Germany', // phone country

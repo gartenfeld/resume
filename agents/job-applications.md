@@ -14,17 +14,18 @@ one-page PDF. Keep all generated work in ignored `../build/`. Use `JOBAPP_DIR` f
 run directory and `JOBAPP_RESULTS` for isolated dry-run results. Do not edit `src/resume.tex`
 for one application.
 
-For every candidate: check employer-owned live listing and application URL; check duplicates;
-apply the fit rules below (especially Finnish employment contract and account-platform skips);
-inspect required questions; tailor truthful materials; run `node scripts/apply.mjs --dry
+For every candidate: check employer-owned live listing and application URL; check applications to
+the company in the last two weeks; apply the fit rules below (especially Finnish employment
+contract and account-platform skips); inspect questions; run `node scripts/apply.mjs --dry
 --headless <id>`; open and inspect the resulting screenshot and issues. The user's established
 authorization for this workflow includes entering their known application details and uploading
-the tailored resume to a suitable employer ATS as part of testing/preparing the application; do
+the current resume PDF to a suitable employer ATS as part of testing/preparing the application; do
 not ask again for that routine step. The default machine-plus-human workflow is: after a clean,
 reviewed dry run, submit automatically for roles that pass the repo's fit rules. If submission
-needs no human challenge and success is confirmed, close the page. If CAPTCHA, emailed code, or
+needs no human step and success is confirmed, close the page. If CAPTCHA, emailed code, or
 another human verification is required, leave the live page open for the user and report the
-specific step. Never solve/bypass CAPTCHAs. Re-fetch the live role in a fresh browser session if
+specific step. Never solve/bypass CAPTCHAs. Optional fields may remain empty. Aim to fill the
+application; an answer is acceptable unless it is obviously contradictory to known facts. Re-fetch the live role in a fresh browser session if
 an earlier tab/session has disappeared—do not rely on a stale scan or claim live verification
 without seeing it.
 
@@ -86,7 +87,7 @@ Repo context: resume LaTeX source is `src/resume.tex`; Markdown content is in `c
 
 - **Applications are outward-facing and irreversible.** You can't withdraw a submitted
   application, and duplicates look bad to recruiters. Settle the scope before submitting anything:
-  - **One application per company** (user preference). Pick the single best-fit role at each company.
+  - **One application per company within a rolling two-week period** (user preference). Pick the best-fit role and check the application log for recent submissions before applying.
   - Ask for personal facts once, up front, in a single batch: current city, work authorization /
     visa sponsorship, salary expectation, notice period / start date, demographic-survey
     preference, office attendance. Never guess these. Stored answers: see the memory file
@@ -160,7 +161,12 @@ Use curl as-is, or read the form in the real browser.
 - Self-rating questions (years of experience, IAM depth, ownership level) need the user's honest
   answers. Use only known facts; do not inflate ratings to make the application look stronger.
 
-## 3. Resume tailoring
+## 3. Resume tailoring (future improvement)
+
+For now, application scripts upload the current root `David_Rosson_Resume.pdf`. Per-application
+tailoring and recompiling from `src/resume.tex` is a future improvement; do not treat it as a
+required step in the application workflow. Applications always upload the root
+`David_Rosson_Resume.pdf`; do not substitute PDFs from `build/` or another path.
 
 - Never edit the repo copy for a single application. Copy `src/resume.tex` to `build/<company>/`, edit it there, and build with
   `latexmk -xelatex -outdir=build resume.tex` (it uses fontspec/Arial, so it must be XeLaTeX).
@@ -300,7 +306,7 @@ the user's follow-up.
 
 - Keep a shared intro (PhD at the University of Helsinki on containerised data-intensive systems;
   senior roles at Cloudera, ResearchGate, Ultimate.ai, Vivy) plus one paragraph per company and an
-  "AI-native workflow" paragraph. The user asked to cite this agent-driven application process as
+  "AI-native workflow" sentence. The user asked to very conciselly cite this agent-driven application process as
   the example.
 - Some forms take a file (Greenhouse cover letter, Ashby "additional files"), others a textarea.
   Generate `.txt` files in `build/letters/` and use them for both.
@@ -445,8 +451,6 @@ the user's follow-up.
     Selection is confirmed with `aria-checked="true"`.
   - Workable forms ask self-rating Yes/No questions (independently built production software? LLM apps in production?).
     Answers are in `logs/particulars.md`.
-- `JOBAPP_RESUME=<pdf>` makes `apply.mjs` upload a different resume build (e.g. `build/b6/David_Rosson_Resume.pdf`, a
-  copy of the overhauled `src/resume.tex`) without replacing the default `build/David_Rosson_Resume.pdf`.
 - **Log status convention** (user request): `⚪ Applied <date>` (neutral), `🔴 Rejected <date>` (from emails in
   `build/emails/nos/`), `🟠 Closed <date>` (role withdrawn). `appendLog` writes the ⚪ form.
 
