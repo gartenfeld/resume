@@ -1,5 +1,68 @@
 # Agent playbook: finding and submitting job applications
 
+## Quick start for a new coding agent
+
+Before acting, read this playbook, `recaptcha-and-human-verification.md`,
+`../scripts/README.md`, `../logs/particulars.md`, and the current
+`../logs/applied/applications.md`. Treat these as the workflow and user-preference source of
+truth; older batch JSON and scan outputs are historical leads, not proof a job is still open.
+
+Repo map: `../scripts/scan-ats-boards.sh` discovers Greenhouse/Ashby/Lever roles;
+`../scripts/apply.mjs` supports assisted form fill and dry runs; `../scripts/inspect-forms.mjs`
+and `../scripts/form-text.mjs` inspect forms; `../scripts/tailor-resume.sh` creates an isolated
+one-page PDF. Keep all generated work in ignored `../build/`. Use `JOBAPP_DIR` for a separate
+run directory and `JOBAPP_RESULTS` for isolated dry-run results. Do not edit `src/resume.tex`
+for one application.
+
+For every candidate: check employer-owned live listing and application URL; check duplicates;
+apply the fit rules below (especially Finnish employment contract and account-platform skips);
+inspect required questions; tailor truthful materials; run `node scripts/apply.mjs --dry
+--headless <id>`; open and inspect the resulting screenshot and issues. The user's established
+authorization for this workflow includes entering their known application details and uploading
+the tailored resume to a suitable employer ATS as part of testing/preparing the application; do
+not ask again for that routine step. The default machine-plus-human workflow is: after a clean,
+reviewed dry run, submit automatically for roles that pass the repo's fit rules. If submission
+needs no human challenge and success is confirmed, close the page. If CAPTCHA, emailed code, or
+another human verification is required, leave the live page open for the user and report the
+specific step. Never solve/bypass CAPTCHAs. Re-fetch the live role in a fresh browser session if
+an earlier tab/session has disappeared—do not rely on a stale scan or claim live verification
+without seeing it.
+
+### Visible Chrome in Codex
+
+`--dry --headless` and `inspect-forms.mjs` are deliberately invisible; they only prepare and
+check the form. For the live run, omit `--headless` so `apply.mjs` launches a maximized headed
+Chrome window. In this environment, launching Chrome inside the default sandbox can abort with a
+Crashpad `SIGABRT`/permission error, so run the headed workflow with the desktop's approved
+unsandboxed execution. Give each run its own `JOBAPP_PROFILE` and `JOBAPP_RESULTS` under ignored
+`build/<job>/` so it neither locks nor overwrites another session. Do not also open the same job
+in a second blank tab in the default Chrome profile: Playwright's headed run uses its own profile,
+and the duplicate default-profile tab stays blank while the script fills the other window. Confirm
+the live run by its `filled`/`=> status` output and results file. On success it closes the page and
+window; on a CAPTCHA or other human challenge it leaves the headed page open.
+
+### Apply optimistically when experience is a stretch (2026-12-17)
+
+Do not self-reject a role because the applicant has an experience gap, including a stated
+preference or required-years criterion, if the application can be completed truthfully. Apply
+anyway and present the strongest relevant experience honestly; briefly explain the gap where
+useful. For required screening questions about a specific experience, answer accurately (including
+"No" or the closest accurate option), then continue if the form permits submission. Never claim
+production LLM experience, years, skills, or tool use that the profile does not support. Hard
+constraints still apply: do not fake a Finnish employment arrangement, work authorization,
+language ability, or any other factual answer.
+
+### Current application-preparation scope (2026-12-17)
+
+The user's request to find a role and test the process uses the established application
+workflow, including dry-run form fill with their known details and tailored resume. Follow the
+stored particulars and established safeguards without re-asking permission for routine form
+entry/upload or automatic submission after dry-run review when the role is eligible. Successful
+submissions should close their page; human verification should leave it open. The prior attempt
+to verify Hoxhunt via Ashby API returned an empty/non-JSON response, and the earlier browser tab
+was unavailable in the next turn. Reopen the employer page in a fresh browser session and verify
+the live listing before treating it as a candidate.
+
 Lessons from an agent session (2026-12-05) that found roles with the Keenable search API,
 tailored this LaTeX resume, and submitted applications through ATS forms (Ashby, Greenhouse,
 Teamtailor) in a real Chrome window with a human in the loop.
@@ -95,7 +158,7 @@ Use curl as-is, or read the form in the real browser.
   backend Go/Kotlin/Cassandra roles (e.g. Wolt Senior SWE with its Go/Cassandra quiz), dbt
   analytics-engineer roles, Go/identity-management (IAM) roles, and roles requiring fluent Finnish (Reaktor).
 - Self-rating questions (years of experience, IAM depth, ownership level) need the user's honest
-  answers. Don't guess optimistically.
+  answers. Use only known facts; do not inflate ratings to make the application look stronger.
 
 ## 3. Resume tailoring
 
@@ -268,6 +331,9 @@ the user's follow-up.
 - Teamtailor showed `&` from a cover letter as `&amp;`. Avoid `&` in letter text.
 - Guard before submitting: list every visible `required` / `aria-required` input that's still
   empty, and refuse to submit if there are any. This catches what per-field configs miss.
+- Checkbox rule: tick ordinary required application checkboxes, including privacy-processing
+  acknowledgements such as Teamit's “Teamitin henkilötietojen käsittely rekrytoinnissa”. Keep
+  CAPTCHA controls for the human and do not infer answers to demographic or screening questions.
 - Always **read the dry-run screenshots**. "filled ok" in the log hid two misfilled forms.
 
 ## 10. Browser and process hygiene

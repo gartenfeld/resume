@@ -8,6 +8,7 @@ const BASE = process.env.JOBAPP_DIR || new URL('../build', import.meta.url).path
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry');
 const HEADLESS = args.includes('--headless');
+const KEEP_OPEN = args.includes('--keep-open');
 const only = args.filter(a => !a.startsWith('--'));
 const L = id => fs.readFileSync(`${BASE}/letters/${id}`, 'utf8');
 const RESUME = process.env.JOBAPP_RESUME || `${BASE}/David_Rosson_Resume.pdf`; // JOBAPP_RESUME: use another build (e.g. a new resume version)
@@ -42,6 +43,9 @@ const GH_WOLT = (selects, extra = {}) => ({
   checks: extra.checks || [],
 });
 const JOBS = {
+  'teamit-recrur-test': { url: 'https://app.recrur.com/public/link/teamit-senior-full-stack-developer-with-genai-focus/e6441ba5-c', platform: 'recrur',
+    meta: { company: 'Teamit', title: 'AI Architect / Senior AI Engineer (workflow test)', quirks: 'Recrur; test only; do not submit' },
+    additional: 'Prepared as a workflow test only. Fine print: This application was prepared automatically by a custom agent pipeline under the applicant’s supervision.', source: 'Other' },
   'keenable': { url: 'https://jobs.ashbyhq.com/keenable/b514dbd8-7cd2-4dbd-a068-5b9b87dfc4b5/application', platform: 'ashby',
     text: [[/^Name/i, ME.name], [/^Email/i, ME.email], [/Github/i, ME.github], [/Additional information/i, fs.readFileSync(`${BASE}/keenable/cover_note.txt`, 'utf8')]] },
   'hoxhunt-gtm-ai': { url: 'https://jobs.ashbyhq.com/hoxhunt/253a366a-f053-4eeb-8988-59b6bad4e694/application', platform: 'ashby',
@@ -109,7 +113,7 @@ for (const bf of batchFiles) {
       picks: (extra.picks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]),
       files: [[/^Cover letter/i, letterFile]], agree: extra.agree ?? true, optionalAll: true, meta,
       answers: (extra.answers || []).map(([r, v]) => [new RegExp(r, 'i'), typeof v === 'string' && v.startsWith('re:') ? new RegExp(v.slice(3), 'i') : Array.isArray(v) ? v.map(x => new RegExp(x, 'i')) : v]) };
-    else if (j.platform === 'greenhouse') JOBS[j.id] = { url: j.apply_url, platform: 'greenhouse', generic: true, letter: `${j.id}.txt`,
+    else if (j.platform === 'greenhouse') JOBS[j.id] = { url: j.apply_url, platform: 'greenhouse', generic: true, letter: extra.noCoverLetter ? null : `${j.id}.txt`,
       extraText: [[/^Preferred First Name/i, ME.first], [/^LinkedIn/i, ME.linkedin], [/^(Website|Portfolio)/i, ME.github], [/^GitHub/i, ME.github],
         ...(extra.text || []).map(([r, v]) => [new RegExp(r, 'i'), v])], optional: true,
       selects: (extra.selects || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o, 'i')]),
@@ -558,6 +562,31 @@ async function fillWorkable(page, job, issues) {
   }
 }
 
+// Recrur public application forms. Dry-run only support was added for the Teamit workflow test.
+async function fillRecrur(page, job, issues) {
+  await page.getByRole('button', { name: /^Deny$/i }).click({ timeout: 3000 }).catch(() => {});
+  await page.locator('#user-firstName').fill(ME.first);
+  await page.locator('#user-lastName').fill(ME.last);
+  await page.locator('input[type=email]').first().fill(ME.email);
+  await page.locator('#user-phoneCountryCode').selectOption({ label: `${ME.country} +49` }).catch(async () => {
+    await page.locator('#user-phoneCountryCode').selectOption({ label: /Germany.*\+49/ });
+  });
+  await page.locator('input[type=tel]').first().fill(ME.phoneLocal);
+  await page.locator('textarea').first().fill(job.additional || '');
+  await page.locator('#application-source').selectOption({ label: job.source || 'Other' });
+  await page.waitForTimeout(1500);
+  const fileInput = page.locator('input[type=file]').first();
+  await fileInput.setInputFiles(RESUME);
+  await page.waitForTimeout(1000);
+  const uploaded = await fileInput.evaluate(e => e.files.length > 0 && e.files[0].name);
+  if (uploaded !== RESUME.split('/').pop()) issues.push('resume file did not attach (visible filename: ' + (uploaded || 'none') + ')');
+  const consent = page.locator('input[type=checkbox]').first();
+  if (await consent.count() && !(await consent.isChecked().catch(() => false))) {
+    await page.locator('.form-group.check-wrap .checkbox').first().click();
+    if (!(await consent.isChecked().catch(() => false))) issues.push('privacy-processing checkbox did not register');
+  }
+}
+
 // Lever: fixed `name=` attributes for core fields; custom "cards" questions are matched by their visible question text.
 async function fillLever(page, job, issues) {
   await page.waitForSelector('input[name=name]', { timeout: 30000 });
@@ -644,16 +673,22 @@ function appendLog(job) {
 
 // ---------- main ----------
 const ids = only.length ? only : Object.keys(JOBS);
-const ctx = await chromium.launchPersistentContext(DRY ? `${BASE}/chrome-profile-dry` : `${BASE}/chrome-profile`, { channel: 'chrome', headless: HEADLESS, viewport: null, args: ['--start-maximized'] });
+const profileDir = process.env.JOBAPP_PROFILE || (DRY ? `${BASE}/chrome-profile-dry` : `${BASE}/chrome-profile`);
+const ctx = process.env.JOBAPP_CDP_URL
+  ? await chromium.connectOverCDP(process.env.JOBAPP_CDP_URL).then(b => b.contexts()[0])
+  : await chromium.launchPersistentContext(profileDir, { channel: 'chrome', headless: HEADLESS, viewport: null, args: ['--start-maximized'] });
 const resultsFile = process.env.JOBAPP_RESULTS || `${BASE}/results.json`; // set for dry runs alongside a live run
 const results = fs.existsSync(resultsFile) ? JSON.parse(fs.readFileSync(resultsFile)) : {};
 for (const id of ids) {
   const job = { id, ...JOBS[id] };
   if (!JOBS[id]) { log('unknown job', id); continue; }
   if (!DRY && /^submitted/.test(results[id]?.status || '')) { log(id, 'already submitted, skipping'); continue; }
-  const page = await ctx.newPage();
+  const page = process.env.JOBAPP_CDP_URL
+    ? (ctx.pages().find(p => p.url().startsWith(job.url)) || await ctx.newPage())
+    : await ctx.newPage();
   const issues = [];
   try {
+    await page.bringToFront();
     await page.goto(job.url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForTimeout(2500);
     if (job.platform === 'greenhouse') await fillGreenhouse(page, job, issues);
@@ -662,6 +697,7 @@ for (const id of ids) {
     else if (job.platform === 'aiven') await fillAiven(page, job, issues);
     else if (job.platform === 'curriculo') await fillCurriculo(page, job, issues);
     else if (job.platform === 'workable') await fillWorkable(page, job, issues);
+    else if (job.platform === 'recrur') await fillRecrur(page, job, issues);
     else await fillTeamtailor(page, job, issues);
     await page.waitForTimeout(1500);
     const emptyReq = await page.evaluate(() => {
@@ -681,7 +717,7 @@ for (const id of ids) {
     if (emptyReq.length) issues.push('EMPTY REQUIRED: ' + emptyReq.join(' || '));
     await page.screenshot({ path: `${BASE}/shots/${id}-filled.png`, fullPage: true });
     log(id, 'filled', issues.length ? 'ISSUES: ' + issues.join('; ') : 'ok');
-    if (DRY) { results[id] = { ...(results[id] || {}), dryIssues: issues }; await page.close(); continue; }
+    if (DRY) { results[id] = { ...(results[id] || {}), dryIssues: issues }; if (!KEEP_OPEN) await page.close(); continue; }
     if (issues.length) { results[id] = { status: 'not submitted (fill issues)', issues }; continue; } // leave tab open
     const status = await submitAndWait(page, job);
     await page.screenshot({ path: `${BASE}/shots/${id}-after.png`, fullPage: true }).catch(() => {});
@@ -699,5 +735,5 @@ for (const id of ids) {
 fs.writeFileSync(resultsFile, JSON.stringify(results, null, 1));
 log('done');
 const pending = ids.filter(id => results[id] && !/^submitted/.test(results[id].status));
-if (DRY || HEADLESS || !pending.length) await ctx.close(); // keep window open only if something needs a human
+if (!process.env.JOBAPP_CDP_URL && ((DRY && !KEEP_OPEN) || HEADLESS || (!pending.length && !KEEP_OPEN))) await ctx.close(); // --keep-open is for visible dry-run review
 else log('leaving browser open for:', pending.join(', '));

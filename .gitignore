@@ -13,3 +13,4 @@ templates/build/
 
 # Job-application working files (PDFs, letters, browser profiles, screenshots, results)
 /build/
+/scripts/build/

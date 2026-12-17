@@ -93,3 +93,9 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 |---|---|---|---|---|---|
 | 23:06 | Paysend | AI Engineer | teamtailor | ⚪ Applied Dec 14 | Remote EU; Claude Code-centred role; CV retention consent Email confirmation link required (user clicks it).; Employer of record unclear: OK if they hire EU-wide via an EoR in Finland (rule stated after sending) |
 | 23:10 | Pennylane | Senior AI Engineer 🇪🇺 | ashby | ⚪ Applied Dec 14 | Remote Europe (CET±2); motivation, salary and region questions; two self-rating Yes/No; Employing-country list (FR/ES/PT/DE/IT/UK/IE/GR/PL/RO/HR) omits Finland, so a Finnish contract via EoR is unlikely; ask the recruiter (rule stated after sending) |
+
+## 2026-12-17
+
+| Time | Company | Role | Platform | Status | Quirks (vs. norm) |
+|---|---|---|---|---|---|
+| 19:55 | Dwelly | Applied AI Engineer | greenhouse | ⚪ Applied Dec 17 | Greenhouse; remote UK/Ireland/European time zones; truthful production AI answers |
