@@ -12,7 +12,7 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | 14:29 | Wolt | Senior Software Engineer, Backend – Global Marts | Greenhouse | 🔴 Rejected Dec 8 | Duplicate company (sent before the one-per-company rule); security code |
 | 14:31 | Hoxhunt | GTM, AI Engineer | Ashby | 🔴 Rejected Dec 15 | Yes/No buttons (Helsinki office weekly); "something you built with AI" essay |
 | ~14:33 | Swarmia | Senior Software Engineer (AI-native product engineer) | Ashby | 🔴 Rejected Dec 7 | Required "Why Swarmia?" essay; success confirmed by user (script missed "Thanks for applying") |
-| 14:34 | Starship Technologies | Integrations Software Engineer | Teamtailor | ⚪ Applied Dec 5 | Optional salary left blank; Helsinki office checkbox |
+| 14:34 | Starship Technologies | Integrations Software Engineer | Teamtailor | 🔴 Rejected Dec 18 | Optional salary left blank; Helsinki office checkbox |
 | 14:34 | Kultakiertue | Senior Software Engineer (New Business) | Teamtailor | 🔴 Rejected Dec 14 | Privacy consent in Finnish; deadline 14.12 |
 | 14:35 | Smartly | Senior Full Stack Engineer (Reach) | Greenhouse | ⚪ Applied Dec 5 | Required demographics survey (declined); visa question is free text; security code |
 | 14:42 | Sievo | Senior (Lead) Software Engineer | Ashby | ⚪ Applied Dec 5 | Required agentic-workflow essay, salary (€6,500/mo) and start date (Jan 2027); "Where did you hear" combobox ("Other") |
@@ -63,7 +63,7 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | 16:39 | Etlia | Lead AI Engineer / Etlia | teamtailor | 🔴 Rejected Dec 11 | Via recruiting agency Ilmiö |
 | 16:39 | Futurice | Data & AI Principal (Technical) | teamtailor | 🔴 Rejected Dec 8 | — |
 | 16:40 | Brillian | AI Engineer (ongoing) | teamtailor | 🔴 Rejected Dec 8 | — |
-| ~14:33 | Aurora Live | AI Driven Full Stack Developer | teamtailor | ⚪ Applied Dec 5 | Script misread a transient 'Required' hint as a validation error; the page then said already applied |
+| ~14:33 | Aurora Live | Lead Software Architect – AI-Native Development | teamtailor | 🔴 Rejected Dec 18 | Rejection email received |
 | ~14:40 | Truvio | AI Engineer | teamtailor | ⚪ Applied Dec 5 | Locations radio has no Helsinki (picked Stockholm); required salary (EUR); false "Required" alarm, user confirmed it went through |
 | ~14:40 | N.Rich | Senior Software Engineer (Backend, AI) | teamtailor | 🔴 Rejected Dec 11 | 'Your AI setup' free-text question; false "Required" alarm, user confirmed it went through |
 
@@ -92,7 +92,7 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
 | 23:06 | Paysend | AI Engineer | teamtailor | ⚪ Applied Dec 14 | Remote EU; Claude Code-centred role; CV retention consent Email confirmation link required (user clicks it).; Employer of record unclear: OK if they hire EU-wide via an EoR in Finland (rule stated after sending) |
-| 23:10 | Pennylane | Senior AI Engineer 🇪🇺 | ashby | ⚪ Applied Dec 14 | Remote Europe (CET±2); motivation, salary and region questions; two self-rating Yes/No; Employing-country list (FR/ES/PT/DE/IT/UK/IE/GR/PL/RO/HR) omits Finland, so a Finnish contract via EoR is unlikely; ask the recruiter (rule stated after sending) |
+| 23:10 | Pennylane | Senior AI Engineer 🇪🇺 | ashby | 🔴 Rejected Dec 18 | Remote Europe (CET±2); motivation, salary and region questions; two self-rating Yes/No; Employing-country list (FR/ES/PT/DE/IT/UK/IE/GR/PL/RO/HR) omits Finland, so a Finnish contract via EoR is unlikely; ask the recruiter (rule stated after sending) |
 
 ## 2026-12-17
 
