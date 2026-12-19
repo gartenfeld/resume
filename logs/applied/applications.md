@@ -99,3 +99,12 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
 | 19:55 | Dwelly | Applied AI Engineer | greenhouse | ⚪ Applied Dec 17 | Greenhouse; remote UK/Ireland/European time zones; truthful production AI answers |
+
+## 2026-12-19
+
+| Time | Company | Role | Platform | Status | Quirks (vs. norm) |
+|---|---|---|---|---|---|
+| 15:20 | Cadmatic | Lead UX Designer | teamtailor | ⚪ Applied Dec 19 |  Email confirmation link required (user clicks it). |
+| 15:24 | Asteroid | Full-Stack Developer | asteroid | ⚪ Applied Dec 19 | — |
+| 15:29 | Mtech Digital Solutions | Software Specialist / Full Stack Developer | talentadore | ⚪ Applied Dec 19 | — |
+| 15:31 | Kesko | Full-Stack Developer, K Group | jobylon | ⚪ Applied Dec 19 | — |

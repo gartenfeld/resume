@@ -85,6 +85,8 @@ Repo context: resume LaTeX source is `src/resume.tex`; Markdown content is in `c
 
 ## 1. Ground rules
 
+- **Proceed until the application goal is complete.** Do not pause for confirmation or send interim progress reports. Carry out the workflow through confirmed submission. If an ATS platform or browser-control tool is unsupported or unavailable, fix or extend `scripts/apply.mjs` and use another available automation path (such as the repo's Playwright/Chrome workflow) rather than stopping. If one role cannot proceed, find another eligible live role and continue; when the user requests a count, keep searching and applying until that many applications are confirmed submitted. Do not count drafts, filled forms, pending email confirmation, or blocked submissions toward the count. If a human-only step is required, leave the live form open and continue with other eligible applications where possible; report only remaining blockers after exhausting available alternatives. Never call preparation or form filling a completed application.
+- **Track every application immediately.** After a submission, write it to `logs/applied/applications.md` with the actual role, platform, date, and outcome; distinguish confirmed submissions from email-confirmation-pending applications. Do this before moving to the next role.
 - **Applications are outward-facing and irreversible.** You can't withdraw a submitted
   application, and duplicates look bad to recruiters. Settle the scope before submitting anything:
   - **One application per company within a rolling two-week period** (user preference). Pick the best-fit role and check the application log for recent submissions before applying.

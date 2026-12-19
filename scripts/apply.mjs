@@ -125,6 +125,9 @@ for (const bf of batchFiles) {
       picks: (extra.picks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]),
       prePicks: (extra.prePicks || []).map(([r, o]) => [new RegExp(r, 'i'), new RegExp(o)]), // gating questions that enable the rest of the form
       consent: [/(privacy|tietosuoja|personal data|I agree|I have read|keep your (CV|data)|data protection)/i], meta };
+    else if (j.platform === 'asteroid') JOBS[j.id] = { url: j.apply_url, platform: 'asteroid', letter: `${j.id}.txt`, meta };
+    else if (j.platform === 'talentadore') JOBS[j.id] = { url: j.apply_url, platform: 'talentadore', description: extra.description || '', meta };
+    else if (j.platform === 'jobylon') JOBS[j.id] = { url: j.apply_url, platform: 'jobylon', meta };
     else if (j.platform === 'aiven') JOBS[j.id] = { url: j.apply_url, platform: 'aiven', generic: true, letterText: letter,
       hear: extra.hear || 'Other', hearDetail: extra.hearDetail || 'Keenable web search (job aggregator listing)', meta };
     else if (j.platform === 'curriculo') JOBS[j.id] = { url: j.apply_url, platform: 'curriculo', generic: true, letterText: letter,
@@ -450,6 +453,75 @@ async function fillTeamtailor(page, job, issues) {
   }
 }
 
+async function fillAsteroid(page, job, issues) {
+  await page.getByRole('button', { name: /decline/i }).click({ timeout: 2000 }).catch(() => {});
+  await page.getByRole('link', { name: /apply to this position/i }).first().click().catch(async () => {
+    await page.getByRole('button', { name: /apply to this position/i }).first().click();
+  });
+  await page.locator('#firstName').fill(ME.first);
+  await page.locator('#lastName').fill(ME.last);
+  await page.locator('#email').fill(ME.email);
+  await page.locator('#phone').fill(ME.phone);
+  await page.locator('#links').fill(`GitHub: ${ME.github}\nLinkedIn: ${ME.linkedin}`);
+  await page.locator('#aboutYourself').fill(L(job.letter));
+  await page.locator('#cv-upload').setInputFiles(RESUME);
+  await page.locator('#privacy-policy').check({ force: true });
+}
+
+async function fillTalentAdore(page, job, issues) {
+  await page.locator('#first_name').fill(ME.first);
+  await page.locator('#last_name').fill(ME.last);
+  await page.locator('#email').fill(ME.email);
+  await page.locator('#telephone').fill(ME.phone);
+  await page.locator('#city').fill('Helsinki');
+  await page.locator('#education_level').selectOption({ label: "Master's degree [university]" });
+  await page.locator('#string_viimeisin-tyotehtavasi_4f53cda18c2baa0c0354bb5f').fill('Doctoral Researcher, Computer Science — University of Helsinki');
+  await page.locator('#description').fill(job.description);
+  await page.locator('#linkedin').fill(ME.linkedin);
+  await page.locator('#applicant_attachment1').setInputFiles(RESUME);
+  await page.locator('input[name="agree_saving_data"]').check({ force: true });
+  const consent = page.locator('input[name="consent_to_talent_community"]');
+  if (await consent.count()) {
+    const labels = await consent.evaluateAll(es => es.map(e => e.labels?.[0]?.textContent || ''));
+    const no = labels.findIndex(x => /^No$/i.test(x.trim()));
+    if (no >= 0) await consent.nth(no).check({ force: true });
+  }
+}
+
+async function fillJobylon(page, job, issues) {
+  await page.getByRole('button', { name: /necessary only/i }).click({ timeout: 1500 }).catch(() => {});
+  await page.locator('#id_first_name').fill(ME.first);
+  await page.locator('#id_last_name').fill(ME.last);
+  await page.locator('#id_email').fill(ME.email);
+  await page.locator('#id_phone_number').fill(ME.phone);
+  await page.locator('#id_ln_url').fill(ME.linkedin);
+  await page.locator('#id_cv_fileinput').setInputFiles(RESUME);
+  const answers = [
+    ['#id_job_question_1737998_0_0', true], // EU work authorization
+    ['#id_job_question_1737999_1', 'Helsinki, Finland'],
+    ['#id_job_question_1738014_1', 'Helsinki, Finland'],
+    ['#id_job_question_1738002_2_0', true], // weekly Helsinki office attendance
+    ['#id_job_question_1738003_3', 'I live in Helsinki and can attend the Kalasatama office approximately once a week.'],
+    ['#id_job_question_1738000_3', ME.github],
+    ['#id_job_question_1738012_4', 'I have over ten years of software engineering experience across frontend platforms, full-stack applications, design systems, automation interfaces, APIs, and cloud-deployed services. My work at the University of Helsinki, Vivy, ResearchGate, Ultimate.ai, and Cloudera has involved building usable products, improving engineering foundations, and collaborating closely with product, design, and technical teams. I bring a product-oriented approach, strong TypeScript/JavaScript and React experience, and a focus on maintainable systems and customer outcomes.'],
+    ['#id_job_question_1738013_5', 'I am interested in building and improving a high-impact omnichannel eCommerce platform used across Finland and the Nordic region. The combination of React and TypeScript product work, backend services, user experience, and practical AI-assisted development fits my experience and interests.\n\nFine print: This application was prepared and submitted automatically by a custom agent pipeline I built, under my supervision, using only facts from my real background.'],
+    ['#id_job_question_1738020_6', 'I focus on clear interfaces and contracts, modularity, observability, security, performance, and testability. In a large system, changes should be understandable and safe to evolve; code review, documentation, and shared ownership help the team maintain that quality over time.'],
+    ['#id_job_question_1738001_7', 'I value understanding the customer problem, communicating trade-offs early, sharing context, reviewing each other’s work, and following features through deployment and operation. Helping colleagues, keeping quality visible, and improving team processes are also important parts of engineering.'],
+    ['#id_job_question_1738021_8', '6500'],
+    ['#id_job_question_1738007_9', 'Up to 4 weeks; available from January 2027, flexible.'],
+    ['#id_company_question_338697_15_0', true], // not currently in K Group
+    ['#id_company_question_338699_21_1', true], // no consent for other vacancies
+    ['#id_terms', true]
+  ];
+  for (const [selector, value] of answers) {
+    const el = page.locator(selector);
+    if (value === true) {
+      if (await el.count()) await el.check({ force: true });
+      else issues.push(`missing required Jobylon control ${selector}`);
+    } else await el.fill(value);
+  }
+}
+
 // Aiven's own careers app (careers.aiven.io/openings/<id>#apply; replaced their Greenhouse board in Dec 2026).
 // Fields have ids `q-<slug>`; file inputs take PDF/DOCX only, so the cover letter is rendered to PDF first.
 async function fillAiven(page, job, issues) {
@@ -698,6 +770,9 @@ for (const id of ids) {
     else if (job.platform === 'aiven') await fillAiven(page, job, issues);
     else if (job.platform === 'curriculo') await fillCurriculo(page, job, issues);
     else if (job.platform === 'workable') await fillWorkable(page, job, issues);
+    else if (job.platform === 'asteroid') await fillAsteroid(page, job, issues);
+    else if (job.platform === 'talentadore') await fillTalentAdore(page, job, issues);
+    else if (job.platform === 'jobylon') await fillJobylon(page, job, issues);
     else if (job.platform === 'recrur') await fillRecrur(page, job, issues);
     else await fillTeamtailor(page, job, issues);
     await page.waitForTimeout(1500);
