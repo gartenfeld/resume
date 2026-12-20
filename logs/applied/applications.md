@@ -108,3 +108,9 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 | 15:24 | Asteroid | Full-Stack Developer | asteroid | ⚪ Applied Dec 19 | No confirmation email received; ATS showed submission confirmation |
 | 15:29 | Mtech Digital Solutions | Software Specialist / Full Stack Developer | talentadore | ⚪ Applied Dec 19 | — |
 | 15:31 | Kesko | Full-Stack Developer, K Group | jobylon | ⚪ Applied Dec 19 | — |
+
+## 2026-12-21
+
+| Time | Company | Role | Platform | Status | Quirks (vs. norm) |
+|---|---|---|---|---|---|
+| 01:03 | Nitor | Senior AI Engineer | workable | ⚪ Applied Dec 21 | Helsinki (hybrid); [Workable form](https://apply.workable.com/nitor/j/DEF6F68AA5/) ([English posting](https://nitor.com/en/careers/senior-ai-engineer)); cover letter attached; confirmed by `?success` (HTTP 201) and "Thanks for applying to Nitor" email |
