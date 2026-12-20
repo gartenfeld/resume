@@ -1,71 +1,65 @@
-% Resume: David Rosson, targeted at AI Engineer / AI FDE roles.
-% Copy guide for agents: style/BUZZMELD.md. Facts: content/*.md, logs/particulars.md.
-% Layout: one A4 page, single column (ATS-safe, F-pattern scan). Role lines are bold
-% with right-aligned dates in the same place on every entry. Target title under the name.
+% Resume: David Rosson, tailored for Nitor -- Senior AI Engineer (Helsinki).
+% Typeface: Inter 4.1 (static OTF in ./fonts/). Single column, ATS-safe, 1 A4 page.
 \documentclass[a4paper,10pt]{article}
 
 \usepackage{fontspec}
-\setmainfont{Arial}[
-  BoldFont = Arial Bold,
-  ItalicFont = Arial Italic,
-  BoldItalicFont = Arial Bold Italic,
+\setmainfont{Inter}[
+  Path = ./fonts/, Extension = .otf,
+  UprightFont = *-Regular, BoldFont = *-SemiBold,
+  ItalicFont = *-Italic, BoldItalicFont = *-SemiBoldItalic, RawFeature=-calt,
 ]
+\newfontfamily\medium{Inter}[Path = ./fonts/, Extension = .otf, UprightFont = *-Medium, ItalicFont = *-MediumItalic, RawFeature=-calt]
 
-\usepackage[a4paper, top=1.15cm, bottom=1.0cm, left=1.55cm, right=1.55cm]{geometry}
+\usepackage[a4paper, top=1.2cm, bottom=1.15cm, left=1.55cm, right=1.55cm]{geometry}
 \usepackage{xcolor}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
-\usepackage{microtype}
+\usepackage[protrusion=true,expansion=false]{microtype}
 
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 \pagestyle{empty}
 
-% ---------- Colours ----------
-\definecolor{accent}{HTML}{1F4E79}   % headings, headline
-\definecolor{ink}{HTML}{1A1A1A}      % body
-\definecolor{muted}{HTML}{5F5F5F}    % dates, descriptors, contact
-\definecolor{rulegray}{HTML}{C8C8C8}
+\definecolor{accent}{HTML}{1E3A5F}
+\definecolor{ink}{HTML}{18181B}
+\definecolor{muted}{HTML}{52525B}
+\definecolor{label}{HTML}{1E293B}
+\definecolor{roletitle}{HTML}{334155}
+\definecolor{rulegray}{HTML}{CBD5E1}
 \color{ink}
 
-% ---------- Type scale ----------
-\newcommand{\bodysize}{\fontsize{9.6}{12.0}\selectfont}
-\newcommand{\smallsize}{\fontsize{8.8}{11}\selectfont}
-\newcommand{\sectiontrack}{\addfontfeature{LetterSpace=8}}
+\newcommand{\bodysize}{\fontsize{9.0}{12.3}\selectfont}
+\newcommand{\smallsize}{\fontsize{8.3}{10.8}\selectfont}
+\newcommand{\sectiontrack}{\addfontfeature{LetterSpace=6}}
 
-% ---------- Section headings: small caps-style label with a hairline rule ----------
 \titleformat{\section}
-  {\fontsize{10}{12}\selectfont\bfseries\color{accent}\sectiontrack}
-  {}{0em}{}[{\color{rulegray}\titlerule[0.5pt]}]
-\titlespacing*{\section}{0pt}{0.85em}{0.35em}
+  {\fontsize{8.6}{10.5}\selectfont\bfseries\color{accent}\sectiontrack}
+  {}{0em}{}
+\titlespacing*{\section}{0pt}{0.95em}{0.2em}
 
-% ---------- Lists ----------
 \setlist[itemize]{
-  leftmargin=1.05em, labelsep=0.45em, label={\color{accent}\textbullet},
-  nosep, topsep=0.15em, itemsep=0.14em, parsep=0pt,
+  leftmargin=0.95em, labelsep=0.5em, label={\color{accent}\raisebox{0.12ex}{\scalebox{0.7}{\textbullet}}},
+  nosep, topsep=0.18em, itemsep=0.12em, parsep=0pt,
 }
+\usepackage{graphicx}
 
 \hypersetup{
   pdfauthor={David Rosson},
-  pdftitle={David Rosson -- AI Engineer -- Resume},
-  pdfkeywords={AI Engineer, LLM, agents, RAG, evals, Python, TypeScript},
+  pdftitle={David Rosson -- Senior AI Engineer -- Resume},
+  pdfkeywords={Senior AI Engineer, LLM, agents, RAG, evals, Python, TypeScript, Docker, Kubernetes, CI/CD},
 }
 
-% ---------- Entries ----------
-% \role{Company}{descriptor}{dates}{title}
 \newcommand{\role}[4]{%
-  \par\vspace{0.5em}%
-  \noindent{\bfseries #1}\ \ {\color{muted}\smallsize #2}\hfill{\color{muted}\smallsize #3}\par
-  \vspace{0.05em}%
-  \noindent{\itshape #4}\par
+  \par\vspace{0.55em}%
+  \noindent{\bfseries #1}\ \ {\color{muted}\smallsize #2}\hfill{\color{muted}\smallsize\addfontfeature{RawFeature=+tnum}#3}\par
+  \vspace{0.02em}%
+  \noindent{\medium\itshape\color{roletitle}#4}\par
 }
-% \skillrow{Label}{items}
 \newcommand{\skillrow}[2]{%
-  \noindent\hangindent=8.2em\hangafter=1\makebox[8.2em][l]{\bfseries #1}#2\par\vspace{0.16em}%
+  \noindent\hangindent=7.6em\hangafter=1\makebox[7.6em][l]{\bfseries\color{label}#1}#2\par\vspace{0.14em}%
 }
-% \degree{Institution}{Degree}: used inside the two-column education table
 \newcommand{\degree}[2]{{\bfseries #1}\newline{\color{muted}#2}}
 \newcommand{\sep}{\ \ {\color{rulegray}|}\ \ }
 
@@ -77,10 +71,10 @@
 % =====================================================================
 \noindent
 \begin{tabularx}{\textwidth}{@{}X r@{}}
-  {\fontsize{22}{25}\selectfont\bfseries David Rosson}
+  {\fontsize{21.5}{25}\selectfont\bfseries\addfontfeature{LetterSpace=-1.5}David Rosson}
   &
   {\smallsize\color{muted}Helsinki, Finland\ \ ·\ \ German citizen (EU)} \\[0.3em]
-  {\fontsize{11.5}{14}\selectfont\color{accent}\bfseries AI Engineer\ \ {\mdseries·\ \ LLM Agents, RAG \& Evals\ \ ·\ \ Python / TypeScript}}
+  {\fontsize{10.6}{13}\selectfont\color{accent}\bfseries Senior AI Engineer\ \ {\medium·\ \ Agents, RAG \& Evals\ \ ·\ \ Python / TypeScript}}
   &
   {\smallsize\color{muted}English (native)\ \ ·\ \ German\ \ ·\ \ Finnish (basic)}
 \end{tabularx}
@@ -93,22 +87,23 @@
 \href{https://linkedin.com/in/gartenfeld}{linkedin.com/in/gartenfeld}\sep
 \href{https://suomesta.substack.com}{suomesta.substack.com}\par}
 
+
 % =====================================================================
 \section{SUMMARY}
 % =====================================================================
-AI engineer with 10+ years of shipping production software, from enterprise data platforms at Cloudera
-to conversational AI at Ultimate (acquired by Zendesk) as one of its first engineers. I build LLM agents
-end to end in Python and TypeScript: start from how the work is actually done, keep hard limits in code,
-verify output before it acts, and stay with it after launch. Doctoral researcher in CS, University of Helsinki.
+Senior AI and software engineer with 10+ years shipping production software, from enterprise data platforms
+at Cloudera to customer-service AI at Ultimate (acquired by Zendesk) as an early engineer. I build LLM agents
+and RAG systems end to end in Python and TypeScript: map real workflows with teams, enforce guardrails in
+code, verify outputs before acting, and iterate after launch. CS doctoral researcher, University of Helsinki.
 
 % =====================================================================
 \section{SKILLS}
 % =====================================================================
-\skillrow{AI \& LLM}{Agents and context engineering (tool calling, structured outputs, state), RAG with embeddings and vector databases, evals and regression checks, human-in-the-loop gates, MCP, NLP}
-\skillrow{AI-native dev}{Claude Code daily: brief the agent, verify its work, own what ships; agent skills, Playwright, git guardrails}
+\skillrow{AI \& LLM}{LLM APIs, agentic workflows (tool calling, structured outputs, state), RAG (embeddings, vector/graph DBs), evals and regression checks, human-in-the-loop gates, MCP, NLP}
 \skillrow{Languages}{Python, TypeScript, JavaScript, SQL, Bash}
+\skillrow{Platform}{Docker, Kubernetes, cloud deployment, CI/CD pipelines, PostgreSQL, NoSQL, Git, Jest, E2E testing}
+\skillrow{AI-native dev}{Claude Code daily: brief the agent, verify its work, own what ships; agent skills, Playwright, git guardrails}
 \skillrow{Product \& UI}{React, Next.js, Node.js, REST, GraphQL, D3 and data visualisation, design systems, Tailwind CSS}
-\skillrow{Platform}{Docker, Kubernetes, cloud deployment, CI/CD, PostgreSQL, NoSQL, Git, Jest, end-to-end testing}
 
 % =====================================================================
 \section{EXPERIENCE}
@@ -117,15 +112,15 @@ verify output before it acts, and stay with it after launch. Doctoral researcher
 
 \role{University of Helsinki}{Computer Science, digital-humanities research}{2023 – present}{Doctoral Researcher}
 \begin{itemize}
-  \item Build containerised data and language-processing pipelines over large text corpora on cloud Kubernetes
-  \item Apply LLMs and retrieval over embeddings (vector and graph databases) to search and structure collections
-  \item Run research code like production: reproducible containers, automated builds and tests, operable docs
+  \item Build containerised Python/TypeScript data and NLP pipelines over large text corpora on cloud Kubernetes
+  \item Apply LLMs and RAG over embeddings (vector and graph databases) to search and structure collections
+  \item Run research systems like production: reproducible Docker containers, CI/CD builds/tests, operable docs
 \end{itemize}
 
 \role{Vivy GmbH}{Digital-health app, Berlin}{2022 – 2023}{Senior Frontend Engineer – Platform Engineering}
 \begin{itemize}
   \item Unblocked product teams on their hardest technical problems; improved the shared dev infrastructure
-  \item Took over features built by other teams and led their migration end to end, from requirements to rollout
+  \item Took over features built by other teams and led their migration end to end, from architecture to rollout
   \item Informal mentor to junior and peer developers; ran knowledge sharing and wrote docs so teams self-serve
 \end{itemize}
 
@@ -137,8 +132,8 @@ verify output before it acts, and stay with it after launch. Doctoral researcher
 
 \role{Ultimate.ai GmbH}{Conversational AI for customer service, acquired by Zendesk}{2019 – 2021}{Frontend Engineer – Automation UI and Business Insight}
 \begin{itemize}
-  \item One of the first engineering hires; built much of the product UI of a pre-ChatGPT NLP chatbot platform
-  \item Designed bot-training tools around how customer teams actually worked: review conversations, curate intents
+  \item One of the first engineering hires; built much of the UI for an NLP customer-service automation platform
+  \item Designed human-in-the-loop bot-training tools around how customer teams worked: review chats, curate intents
   \item Shipped dashboards turning bot performance into automation and ROI visuals; sales demoed them to win deals
   \item Sole frontend engineer per project, iterating with PMs on live customer cases; praised by Customer Success
 \end{itemize}
@@ -158,9 +153,9 @@ verify output before it acts, and stay with it after launch. Doctoral researcher
 \role{Agentic job-application pipeline}{Claude Code, Playwright, web-search API, LaTeX}{2026}{Personal tool, used for 60+ real applications}
 \begin{itemize}
   \item Agent finds roles via search, verifies them on ATS boards, tailors this resume and fills forms in a real browser
-  \item Limits enforced in code, not the prompt: personal answers never guessed, one application per company, stop flag
-  \item Verified before acting: headless dry run of every form, screenshot review, success confirmed after submit
-  \item Ran it after launch: reviewed each run and turned failures (missed confirmations, false alarms) into fixes
+  \item Guardrails enforced in code, not the prompt: personal answers never guessed, one application per company, stop flag
+  \item Verified before acting: headless dry run of every form, screenshot review, and post-submit confirmation checks
+  \item Iterated after launch: reviewed each run and turned failures (missed confirmations, false alarms) into fixes
 \end{itemize}
 
 % =====================================================================
