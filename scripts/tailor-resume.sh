@@ -6,6 +6,7 @@ set -euo pipefail
 OUT="${1:?out dir}"; EDITS="${2:-}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$OUT" && cp "$REPO/src/resume.tex" "$OUT/resume.tex"
+ln -sfn "$REPO/src/fonts" "$OUT/fonts"
 [ -n "$EDITS" ] && python3 -I "$EDITS" "$OUT/resume.tex"
 (cd "$OUT" && latexmk -xelatex -interaction=nonstopmode -outdir=build resume.tex >/dev/null 2>&1) || { echo "LaTeX build failed; see $OUT/build/resume.log"; exit 1; }
 PAGES=$(pdfinfo "$OUT/build/resume.pdf" | awk '/^Pages:/{print $2}')
