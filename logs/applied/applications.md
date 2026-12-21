@@ -81,7 +81,7 @@ Monitor mon_c108f879 (2026-12-06), not applied: Siili Solutions Forward Deployed
 |---|---|---|---|---|---|
 | 17:51 | Sofigate | AI Agent Engineer | teamtailor | ⚪ Applied Dec 8 | Gating question 'valid work permit in Finland?' enables the form; email verification link (confirmed by user). |
 | 17:51 | Aiven | GTM AI Engineer | aiven | 🔴 Rejected Dec 11 | Aiven's own careers app (careers.aiven.io); cover letter as PDF; script missed the success page, user confirmed. |
-| 18:05 | VAELLA | Senior AI Engineer, Vision AI | curriculo | ⚪ Applied Dec 8 | Curriculo form; weak fit (computer vision), applied at user's request; letter states the gap |
+| 18:05 | VAELLA | Senior AI Engineer, Vision AI | curriculo | ⚪ Applied Dec 8 | Curriculo form; weak fit (computer vision), applied at user's request; letter states the gap; Dec 21 update: still evaluating, continues after holidays (next update in January) |
 
 Batch 5 (2026-12-08), not applied: monitor mon_4b33d907e8e64d9e89e5d845 results unreadable over MCP (legacy v1), so candidates came from a search stand-in. Monitor results later pasted by the user: Accenture (Workday, opened for the user to sign in), IBM AI Engineer (Romania, login portal), Stripe FDA Marketing (closed, US), plus Siili and IQM (duplicates). Skipped: Norrin AI Engineer and Witted AI Architect (fluent Finnish required); Multiverse Computing Senior LLM Engineer (Barcelona, training-centred; user chose to skip after the screening questions); ICEYE AI Solutions Engineer (ICEYE skipped by user); Aiven Forward Deployed Engineer, AI (UK-based; applied to Aiven GTM AI Engineer instead); Aiven Senior Software Engineer, Agentic Team (closed). Already applied: Supermetrics, Agileday, Reaktor, Smartly, Siili, QuTwo, Starship.
 
@@ -105,7 +105,7 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
 | 15:20 | Cadmatic | Lead UX Designer | teamtailor | ⚪ Applied Dec 19 | — |
-| 15:24 | Asteroid | Full-Stack Developer | asteroid | ⚪ Applied Dec 19 | No confirmation email received; ATS showed submission confirmation |
+| 15:24 | Asteroid | Full-Stack Developer | asteroid | 🔴 Rejected Dec 21 | No confirmation email received; ATS showed submission confirmation; rejection email Dec 21 |
 | 15:29 | Mtech Digital Solutions | Software Specialist / Full Stack Developer | talentadore | ⚪ Applied Dec 19 | — |
 | 15:31 | Kesko | Full-Stack Developer, K Group | jobylon | ⚪ Applied Dec 19 | — |
 
