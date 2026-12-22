@@ -79,7 +79,7 @@ Monitor mon_c108f879 (2026-12-06), not applied: Siili Solutions Forward Deployed
 
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
-| 17:51 | Sofigate | AI Agent Engineer | teamtailor | ⚪ Applied Dec 8 | Gating question 'valid work permit in Finland?' enables the form; email verification link (confirmed by user). |
+| 17:51 | Sofigate | AI Agent Engineer | teamtailor | 🔴 Rejected Dec 22 | Gating question 'valid work permit in Finland?' enables the form; email verification link (confirmed by user). |
 | 17:51 | Aiven | GTM AI Engineer | aiven | 🔴 Rejected Dec 11 | Aiven's own careers app (careers.aiven.io); cover letter as PDF; script missed the success page, user confirmed. |
 | 18:05 | VAELLA | Senior AI Engineer, Vision AI | curriculo | ⚪ Applied Dec 8 | Curriculo form; weak fit (computer vision), applied at user's request; letter states the gap; Dec 21 update: still evaluating, continues after holidays (next update in January) |
 
@@ -91,14 +91,14 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
-| 23:06 | Paysend | AI Engineer | teamtailor | ⚪ Applied Dec 14 | Remote EU; Claude Code-centred role; CV retention consent Email confirmation link required (user clicks it).; Employer of record unclear: OK if they hire EU-wide via an EoR in Finland (rule stated after sending) |
+| 23:06 | Paysend | AI Engineer | teamtailor | 🔴 Rejected Dec 22 | Remote EU; Claude Code-centred role; CV retention consent Email confirmation link required (user clicks it).; Employer of record unclear: OK if they hire EU-wide via an EoR in Finland (rule stated after sending) |
 | 23:10 | Pennylane | Senior AI Engineer 🇪🇺 | ashby | 🔴 Rejected Dec 18 | Remote Europe (CET±2); motivation, salary and region questions; two self-rating Yes/No; Employing-country list (FR/ES/PT/DE/IT/UK/IE/GR/PL/RO/HR) omits Finland, so a Finnish contract via EoR is unlikely; ask the recruiter (rule stated after sending) |
 
 ## 2026-12-17
 
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
-| 19:55 | Dwelly | Applied AI Engineer | greenhouse | ⚪ Applied Dec 17 | Greenhouse; remote UK/Ireland/European time zones; truthful production AI answers |
+| 19:55 | Dwelly | Applied AI Engineer | greenhouse | 🔴 Rejected Dec 22 | Greenhouse; remote UK/Ireland/European time zones; truthful production AI answers |
 
 ## 2026-12-19
 
