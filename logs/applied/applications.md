@@ -36,7 +36,7 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | 15:26 | Wand AI | Staff Software Engineer, Fullstack/Frontend Focus (Governance) | ashby | ⚪ Applied Dec 5 | — |
 | 15:26 | RobCo | Senior Full Stack Engineer, Agentic Workflows | ashby | 🟠 Closed Dec 9 (role closed, not a rejection) | — |
 | 15:26 | n8n | Senior Product Engineer (TS/NodeJS/Vue) | ashby | 🔴 Rejected Dec 8 | — |
-| 15:27 | Oura | Tech Lead Manager – HealthOS Platform | greenhouse | ⚪ Applied Dec 5 | Greenhouse; short form (no custom questions) |
+| 15:27 | Oura | Tech Lead Manager – HealthOS Platform | greenhouse | ⚪ Applied Dec 5 | Greenhouse; short form (no custom questions); Dec 23 update: recruitment slows over holidays, will get back in early January |
 | 16:00 | Agileday | Design Engineer | teamtailor | 🔴 Rejected Dec 14 |  Email verification link (confirmed by user). |
 | 16:01 | Meru Health | Head of Engineering | greenhouse | ⚪ Applied Dec 5 | Greenhouse; no custom questions |
 | 16:01 | Ashby | Senior Software Engineer, Product Engineering - EU | ashby | 🔴 Rejected Dec 8 | — |
@@ -44,7 +44,7 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | 16:02 | Supermetrics | Staff Site Reliability Engineer (Staff Platform Engineer) | greenhouse | 🔴 Rejected Dec 9 | — |
 | 16:03 | Cast AI | Senior Software Engineer \| AI Agents & Cloud Platform (Cast Pilot team) | greenhouse | 🔴 Rejected Dec 10 | — |
 | 16:04 | AlphaSense | Principal Engineer - Core Cloud Platform | greenhouse | ⚪ Applied Dec 5 | — |
-| 16:04 | Pacera | Developer Experience Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
+| 16:04 | Pacera | Developer Experience Engineer | teamtailor | 🔴 Rejected Dec 23 |  Email verification link (confirmed by user). |
 | 16:04 | Capalo AI | Senior Backend Engineer – Cloud Infrastructure | teamtailor | 🔴 Rejected Dec 14 |  Email verification link (confirmed by user). |
 | 16:05 | Solita | AI Full-Stack Developer | greenhouse | 🔴 Rejected Dec 7 | — |
 | 16:06 | Mozilla | Staff Software Engineer, Tools & Systems | greenhouse | 🔴 Rejected Dec 8 | — |
