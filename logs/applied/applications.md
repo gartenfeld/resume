@@ -106,7 +106,7 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 |---|---|---|---|---|---|
 | 15:20 | Cadmatic | Lead UX Designer | teamtailor | ⚪ Applied Dec 19 | — |
 | 15:24 | Asteroid | Full-Stack Developer | asteroid | 🔴 Rejected Dec 21 | No confirmation email received; ATS showed submission confirmation; rejection email Dec 21 |
-| 15:29 | Mtech Digital Solutions | Software Specialist / Full Stack Developer | talentadore | ⚪ Applied Dec 19 | — |
+| 15:29 | Mtech Digital Solutions | Software Specialist / Full Stack Developer | talentadore | ⚪ Applied Dec 19 | Dec 28 update: 510 applications received, review in progress |
 | 15:31 | Kesko | Full-Stack Developer, K Group | jobylon | ⚪ Applied Dec 19 | — |
 
 ## 2026-12-21
