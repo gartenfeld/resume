@@ -114,3 +114,16 @@ Monitor check 2026-12-14 (v2 `mon_ae1291c83f8745cf`), not applied: M-Files AI So
 | Time | Company | Role | Platform | Status | Quirks (vs. norm) |
 |---|---|---|---|---|---|
 | 01:03 | Nitor | Senior AI Engineer | workable | ⚪ Applied Dec 21 | Helsinki (hybrid); [Workable form](https://apply.workable.com/nitor/j/DEF6F68AA5/) ([English posting](https://nitor.com/en/careers/senior-ai-engineer)); cover letter attached; confirmed by `?success` (HTTP 201) and "Thanks for applying to Nitor" email |
+
+## 2026-12-28
+
+| Time | Company | Role | Platform | Status | Quirks (vs. norm) |
+|---|---|---|---|---|---|
+| 05:15 | WithSecure | Senior AI Engineer, Operations | jobylon | ⚪ Applied Dec 28 | Helsinki/Oulu; required salary (€6,500/mo); phone country defaulted to +1; confirmed on-page ("Thank you for your application!") ([posting](https://emp.jobylon.com/jobs/405137-withsecure-senior-ai-engineer-operations/)) |
+| 05:16 | Enode | Forward Deployed Engineer | ashby | ⚪ Applied Dec 28 | Remote – Europe (Oslo HQ); two required short answers (about yourself, why Enode); no cover-letter field; confirmed on-page ([posting](https://jobs.ashbyhq.com/enode/83f20587-d383-46fa-be89-53cda7a83dbd)) |
+| 05:17 | Scalera | Senior Backend & AI Engineer (Remote) | ashby | ⚪ Applied Dec 28 | Remote EU/EEA (Zürich HQ); required yearly salary (€78,000); three required essays (recent build, AI limits, initiative); no cover-letter field; confirmed on-page ([posting](https://jobs.ashbyhq.com/scalera/21cf7c42-3a5e-4947-a525-654cda4259a6)) |
+| 05:23 | Aivalus | Forward Deployed Engineer | thehub | ⚪ Applied Dec 28 | Helsinki (hybrid); The Hub guest form (no account); reCAPTCHA; no cover-letter field; page showed "✓ Applied" plus The Hub confirmation email ([posting](https://thehub.io/jobs/6b21c5798c09c9d95328287b)) |
+| 05:28 | enmit | Senior Python Engineer – AI Agents for B2B Sales | join | ⚪ Applied Dec 28 | Remote EU (Munich); JOIN passwordless login link from Gmail (resent once); existing JOIN profile updated (location Helsinki, LinkedIn gartenfeld, new CV set as default); confirmed on-page ("Application sent") ([posting](https://join.com/companies/enmitde/17061131)) |
+| 05:29 | Sporty Group | Applied AI Engineer (LLM) | greenhouse | ⚪ Applied Dec 28 | Remote EMEA; ⚠️ required Yes/No questions on B2B/B2C arrangement and permanent full-time consultant work were answered Yes (no employee option), which conflicts with the Finnish-employment-contract rule; required salary (€6,500/mo); duplicated required questions; no cover-letter field; confirmed on-page ([posting](https://job-boards.eu.greenhouse.io/sportygroup/jobs/5030656101)) |
+
+Weekly batch 2026-12-28 (autonomous routine), not applied: Hashlist AI Engineer (RL) (LinkedIn-only, no direct ATS form); Huuva AI Product Engineer and Visma Fivaldi AI Platform Engineer (postings gone); Vuono Group, HiQ, Visma FabricAI, Awolve (fluent Finnish required); Moss, Resonance (on-site Berlin/Warsaw); Filigran (employing countries omit Finland); Inato (France only, French required); Seeq (UK); Cosuno (n8n-centred, Berlin); Hypersleep (Finnish customers, ML-model production focus).
