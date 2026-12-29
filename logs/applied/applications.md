@@ -20,7 +20,7 @@ Times are local (EET, UTC+2). Only successful submissions are logged. Status: �
 | 14:43 | Aimbition (Sevendos) | Senior AI-Native Software Engineer – DevOps & Platform | Teamtailor | 🔴 Rejected Dec 15 | Required "Locations" checkbox group; first attempt rejected and resubmitted; `&` rendered as `&amp;` |
 | 15:11 | NestAI | Senior Full Stack Engineer | Teamtailor | 🔴 Rejected Dec 11 | Email confirmation link required (user confirmed); Locations checkbox (Helsinki); fine-print disclosure from this batch on |
 | 15:13 | Codento | Senior AI Engineer | teamtailor | 🔴 Rejected Dec 7 |  Email verification link (confirmed by user). |
-| 15:13 | Linear | Senior / Staff Product Engineer | ashby | ⚪ Applied Dec 5 | — |
+| 15:13 | Linear | Senior / Staff Product Engineer | ashby | 🔴 Rejected Dec 29 | — |
 | 15:13 | Wayflyer | Frontend Software Engineer | ashby | 🔴 Rejected Dec 8 | — |
 | 15:14 | IQM Quantum Computers | Agentic Calibration Engineer | teamtailor | 🔴 Rejected Dec 15 |  Email verification link (confirmed by user). |
 | 15:15 | QuTwo | AI Engineer | teamtailor | ⚪ Applied Dec 5 |  Email verification link (confirmed by user). |
